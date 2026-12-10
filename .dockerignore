@@ -1,0 +1,14 @@
+node_modules
+.next
+.git
+.env*
+!.env.example
+protokoll
+chrome-mcp-profile*
+.playwright-mcp
+bin
+tsconfig.tsbuildinfo
+testlauf-*.md
+data
+testdaten
+*.webm
