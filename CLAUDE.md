@@ -37,9 +37,13 @@ Read `docs/tender-building-blocks.md` first: it is the starting context for *wha
 
 ## Repository layout
 
-- `docs/`: domain context (`tender-building-blocks.md`).
+- `docs/`: domain context (`tender-building-blocks.md`) and how the skeleton works (`skeleton.md`).
 - `images/`: images from the presentations (`intro/` for the kickoff).
-- Application code: to be decided by the team.
+- `src/lib/`: shared building blocks from the skeleton: `claude.ts` (Claude calls with error handling),
+  `call-log.ts` (request log in `protokoll/`), `db.ts` (SQLite), `errors.ts`, `texts.ts` (all user-facing texts).
+- `src/app/`: pages and API routes; `api/example/*` and `example.tsx` show the patterns and can be replaced.
+- `src/proxy.ts`: Basic Auth in front of every page and API route.
+- `scripts/`: pre-push check, Playwright demo recording, test run template.
 
 ## Stack
 
