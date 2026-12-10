@@ -182,3 +182,13 @@ Numbering note: D3, D4 and T2 to T4 are already used on other team branches
   `/example`; `/` is now the TenderPortal start screen.
 - **Decided by:** Assumption.
 - **Consequence:** The example still proves the Claude building blocks and can be deleted later.
+
+### P7: First working version replaces the click-through prototype
+
+- **Decision:** The app now runs on the v6.1 data model in SQLite (`src/lib/db.ts`, seed in
+  `src/lib/seed.ts`) with real sign-in, the three roles, stage forms from FieldConfig, questions,
+  vendor answers with attachments, NDA records, evaluation and award. The prototype screens
+  (P1–P4) and `src/lib/demo-data.ts` are removed; P2 (role choice without sign-in) is replaced by D10.
+- **Decided by:** Team (request "first version based on the mockup, we want to test it").
+- **Consequence:** Data is saved. Demo accounts use `DEMO_PASSWORD`. Two columns beyond the data
+  model: `vendor_document.mime_type` (to send uploads to Claude) and `vendor_response.ai_summary`.
