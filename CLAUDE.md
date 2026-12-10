@@ -38,6 +38,7 @@ Read `docs/tender-building-blocks.md` first: it is the starting context for *wha
 ## Repository layout
 
 - `docs/`: domain context (`tender-building-blocks.md`).
+- `docs/pm/`: product and project management material (PRDs, stories, roadmap, notes).
 - `images/`: images from the presentations (`intro/` for the kickoff).
 - Application code: to be decided by the team.
 

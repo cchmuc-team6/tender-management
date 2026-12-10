@@ -18,6 +18,12 @@ Each entry: what was decided, who decided it (team, organizer rule or assumption
 - **Decided by:** Team.
 - **Consequence:** Tagline at the top of `README.md`; opens the demo.
 
+### D3: PM material lives in `docs/pm/`
+
+- **Decision:** Product and project management files (PRDs, stories, roadmap, notes) go in `docs/pm/`.
+- **Decided by:** Team.
+- **Consequence:** One place for PM uploads, next to the domain context in `docs/`.
+
 ## Technical
 
 _None yet._
