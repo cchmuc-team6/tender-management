@@ -369,3 +369,15 @@ data-model entries above. References inside them to D-, T- or P-numbers mean the
 - **Decided by:** Team (the demo has two minutes).
 - **Consequence:** Measured with the sample PDF and note: analyze 10 s instead of 16.5 s, finalize 7.5 s instead
   of 13 s. The questions stayed specific to the case.
+
+### C9: Submission deadline and completion date are separate; deadlines lie in the future
+
+- **Decision:** The chat draft has two dates instead of one `deadline`: `submission_deadline` (offers due)
+  and `completion_date` (delivery, go-live or commissioning). The server passes today's date to both
+  Claude calls; a submission deadline that is not after today is set to null, so Claude asks for it.
+  An answer about the deadline goes into `submission_deadline`. On publish it becomes the deadline of
+  the RFP stage, and `completion_date` becomes `commissioning_date`.
+- **Decided by:** Team, from the review of PR #7 (past deadline proposed; "Deadline" showed the
+  commissioning date and the answer to the deadline question was lost).
+- **Consequence:** Drafts saved before this change show both dates as open. `bin/` (Eclipse output)
+  is excluded in `tsconfig.json`, otherwise a stale copy of `src` breaks the type check.

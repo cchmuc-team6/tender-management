@@ -124,7 +124,7 @@ function nextRfxId(): string {
 }
 
 /**
- * Publishes a chat draft as an RFX tender: fields from the draft, one open RFP stage with the deadline,
+ * Publishes a chat draft as an RFX tender: fields from the draft, one open RFP stage with the submission deadline, the completion date as commissioning date,
  * weighted criteria, one question per requirement plus the total price, and an invitation per chosen vendor.
  */
 export function publishDraft(draft: ChatDraft, vendorIds: number[]): string {
@@ -146,9 +146,11 @@ export function publishDraft(draft: ChatDraft, vendorIds: number[]): string {
     const stageId = Number(
       database
         .prepare("INSERT INTO rfx_stage (rfx_id, stage_type, sequence, enabled, deadline, status) VALUES (?, 'RFP', 1, 1, ?, 'OPEN')")
-        .run(rfxId, t.deadline).lastInsertRowid,
+        .run(rfxId, t.submission_deadline ?? null).lastInsertRowid,
     );
-    database.prepare("UPDATE rfx SET current_stage_id = ? WHERE rfx_id = ?").run(stageId, rfxId);
+    database
+      .prepare("UPDATE rfx SET current_stage_id = ?, commissioning_date = ? WHERE rfx_id = ?")
+      .run(stageId, t.completion_date ?? null, rfxId);
     const criteria = parseCriteria(t.evaluation_criteria).map((c, i) => ({
       ...c,
       id: Number(

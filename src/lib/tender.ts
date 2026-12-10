@@ -24,12 +24,29 @@ export const TenderDraftSchema = z.object({
   scope: z.array(z.string()).describe("Deliverables / services in scope"),
   requirements: z.array(z.string()).describe("Must-have requirements for vendors (certifications, skills, constraints)"),
   budget_eur: z.number().nullable().describe("Total budget in EUR, null if unknown"),
-  deadline: z.string().nullable().describe("Submission or delivery deadline as YYYY-MM-DD, null if unknown"),
+  submission_deadline: z
+    .string()
+    .nullable()
+    .describe("Date by which vendors must submit their offers, YYYY-MM-DD, strictly after today; null if unknown or not in the future"),
+  completion_date: z
+    .string()
+    .nullable()
+    .describe("Date the work must be done or start (delivery, go-live, commissioning), YYYY-MM-DD; null if unknown"),
   location: z.string().nullable().describe("Place of delivery / performance, null if unknown"),
   duration: z.string().nullable().describe("Contract duration, null if unknown"),
   evaluation_criteria: z.array(z.string()).describe("How offers will be compared, e.g. 'Price 40%'"),
 });
 export type TenderDraft = z.infer<typeof TenderDraftSchema>;
+
+/** Today as YYYY-MM-DD, computed on the server and given to Claude so it never proposes a past deadline. */
+export const today = () => new Date().toISOString().slice(0, 10);
+
+/** Keeps only a submission deadline that is a real date after today; anything else becomes null. */
+function futureDeadline(draft: TenderDraft): TenderDraft {
+  const d = draft.submission_deadline;
+  const valid = d != null && /^\d{4}-\d{2}-\d{2}$/.test(d) && d > today();
+  return { ...draft, submission_deadline: valid ? d : null };
+}
 
 const QuestionSchema = z.object({
   id: z.string(),
@@ -66,13 +83,21 @@ The owner is busy and does not know procurement jargon. Never mention RFI, RFP, 
 
 1. Read every document. Extract a complete tender draft. Fill fields only from the documents; use null or empty lists for what is missing. Do not invent numbers.
 2. Decide what is still ABSOLUTELY needed before vendors can be invited and can make a serious offer.
-   Typical gaps: budget, deadline, location, a hard must-have requirement, or a contradiction between documents.
+   Typical gaps: budget, submission deadline, location, a hard must-have requirement, or a contradiction between documents.
+   Keep two dates apart: the submission deadline (when vendors must hand in their offers) and the completion date
+   (when the work must be done, e.g. delivery, go-live or commissioning). A date in the documents is a completion date
+   unless it clearly says offers are due then.
+   The submission deadline must lie after today's date (given below). If it is missing or not in the future, leave it null
+   and ask for it, offering dates in the future as options.
 3. Ask at most ${MAX_QUESTIONS} questions. Ask fewer (even zero) if the documents already cover it. Never ask about something the documents answer.
    Each question: plain language, one topic, answerable in a few words, with 2-4 clickable likely answers.
 Write in the language of the documents (English if unsure).`;
 
 const FINALIZE_SYSTEM = `You finish a tender and pick the vendors to invite.
 1. Merge the owner's answers into the draft tender. The owner's answers override the documents. Keep the tender concise.
+   An answer about when offers are due or the deadline for vendors goes into submission_deadline as YYYY-MM-DD,
+   resolved against today's date (given below); it must lie after today. Do not overwrite completion_date with it.
+   If the answer is not a date in the future, set submission_deadline to null.
 2. Score every vendor in the pool for fit (0-100): category and capabilities match the scope, certifications match requirements,
    the budget lies within the vendor's project range, and location is plausible. Be honest: a vendor from an unrelated field scores below 30.
 3. Return a match entry for every vendor whose score is 40 or higher, best first. Use only vendor ids from the pool.
@@ -126,7 +151,7 @@ export async function analyzeDocuments(files: UploadedFile[], note: string): Pro
   const content = await toContentBlocks(files);
   content.push({
     type: "text",
-    text: `Today is ${new Date().toISOString().slice(0, 10)}.\n${note ? `The owner adds: ${note}\n` : ""}Draft the tender and ask your questions.`,
+    text: `Today is ${today()}.\n${note ? `The owner adds: ${note}\n` : ""}Draft the tender and ask your questions.`,
   });
   const result = await parseClaude(
     { system: ANALYZE_SYSTEM, output_config: { effort: "low" }, messages: [{ role: "user", content }] },
@@ -135,6 +160,7 @@ export async function analyzeDocuments(files: UploadedFile[], note: string): Pro
   );
   if (!result.ok) return result;
   const data = result.data;
+  data.draft = futureDeadline(data.draft);
   data.questions = data.questions.slice(0, MAX_QUESTIONS).map((q, i) => ({ ...q, id: `q${i + 1}` }));
   return { ok: true, data };
 }
@@ -150,6 +176,7 @@ export async function finalizeTender(
     certifications: v.certifications, employees: v.employees, project_range_eur: [v.min_project_eur, v.max_project_eur],
   }));
   const text = [
+    `Today is ${today()}.`,
     `<draft_tender>\n${JSON.stringify(draft, null, 2)}\n</draft_tender>`,
     `<owner_answers>\n${qa.map((x) => `Q: ${x.question}\nA: ${x.answer || "(skipped)"}`).join("\n\n") || "(none)"}\n</owner_answers>`,
     `<vendor_pool>\n${JSON.stringify(pool, null, 2)}\n</vendor_pool>`,
@@ -161,6 +188,7 @@ export async function finalizeTender(
   );
   if (!result.ok) return result;
   const data = result.data;
+  data.tender = futureDeadline(data.tender);
   const ids = new Set(vendors.map((v) => v.id));
   const seen = new Set<number>();
   data.matches = data.matches
@@ -182,14 +210,15 @@ function mockAnalysis(files: UploadedFile[]): Analysis {
       scope: ["Web portal with appointment booking", "Online forms with upload", "Hosting and operation for 3 years"],
       requirements: ["Hosting in Germany", "Accessibility (BITV 2.0)"],
       budget_eur: null,
-      deadline: null,
+      submission_deadline: null,
+      completion_date: null,
       location: "Freising, Germany",
       duration: "3 years",
       evaluation_criteria: ["Price 40%", "Quality of concept 40%", "References 20%"],
     },
     questions: [
       { id: "q1", question: "What is your budget for this?", why: "Vendors size their offer to it.", options: ["< 100k EUR", "100-300k EUR", "300k-1M EUR"] },
-      { id: "q2", question: "When must the portal go live?", why: "Sets the delivery deadline.", options: ["Q2 2027", "Q4 2027", "Flexible"] },
+      { id: "q2", question: "By when must vendors submit their offers?", why: "Sets the submission deadline.", options: ["In 2 weeks", "In 4 weeks", "In 6 weeks"] },
       { id: "q3", question: "Is ISO 27001 certification a must for the vendor?", why: "Filters vendors who can handle citizen data.", options: ["Yes, mandatory", "Nice to have", "No"] },
     ],
   };

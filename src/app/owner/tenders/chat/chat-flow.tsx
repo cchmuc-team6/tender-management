@@ -24,7 +24,7 @@ const REVEAL_MS = 450;
 const WORK: Record<"analyzing" | "matching", { title: string; steps: string[]; every: number }> = {
   analyzing: {
     title: "Claude is reading your documents",
-    steps: ["Reading every document", "Extracting scope and requirements", "Looking for budget, deadline and location", "Spotting what is still missing", "Writing at most 3 questions"],
+    steps: ["Reading every document", "Extracting scope and requirements", "Looking for budget, dates and location", "Spotting what is still missing", "Writing at most 3 questions"],
     every: 3500,
   },
   matching: {
@@ -53,7 +53,7 @@ function signature(t: Tender, key: SectionKey): string {
     case "head":
       return JSON.stringify([t.title, t.summary, t.category]);
     case "facts":
-      return JSON.stringify([t.budget_eur, t.deadline, t.location, t.duration]);
+      return JSON.stringify([t.budget_eur, t.submission_deadline, t.completion_date, t.location, t.duration]);
     case "scope":
       return JSON.stringify(t.scope);
     case "requirements":
@@ -459,7 +459,8 @@ export function ChatFlow() {
                   "Key facts",
                   <div className="facts">
                     {fact("Budget", draft.budget_eur != null ? eur(draft.budget_eur) : null)}
-                    {fact("Deadline", draft.deadline)}
+                    {fact("Offers due", draft.submission_deadline)}
+                    {fact("Completion", draft.completion_date)}
                     {fact("Location", draft.location)}
                     {fact("Duration", draft.duration)}
                   </div>,
