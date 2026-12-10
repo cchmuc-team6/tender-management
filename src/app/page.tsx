@@ -8,7 +8,7 @@ export default function Home() {
     <main className="flex min-h-screen flex-col items-center justify-center gap-8 bg-white p-6 text-[#101A2E]">
       <div className="flex items-center gap-3.5">
         <Logo role="owner" size={52} />
-        <h1 className="text-5xl font-bold tracking-tight">TenderPortal</h1>
+        <h1 className="text-5xl font-bold tracking-tight">Tender in the Pocket</h1>
       </div>
       <p className="text-lg text-[#566074]">Who are you?</p>
       <div className="flex flex-wrap justify-center gap-4">

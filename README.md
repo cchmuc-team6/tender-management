@@ -9,7 +9,7 @@ Two-minute pitch and demo script: [docs/pitch.md](docs/pitch.md).
 
 Tenders run through e-mail, shared drives and spreadsheets: the tender owner loses track of which
 vendor answered which request (RfI, RfS, RfP, RfQ), which certificates are missing or expire, and
-why a vendor was chosen. Vendors lose time on the same paperwork in every tender. TenderPortal gives
+why a vendor was chosen. Vendors lose time on the same paperwork in every tender. Tender in the Pocket gives
 both sides one place for the whole process, and Claude does the reading and comparing.
 
 First context for *what* we build: the building blocks from the workshop in
@@ -61,7 +61,7 @@ Hosting: Fly.io, region Frankfurt (`fra`), every page and API route behind Basic
 
 ## Getting started
 
-Current state: a click-through prototype of the TenderPortal UI with fixed sample data
+Current state: a click-through prototype of the Tender in the Pocket UI with fixed sample data
 (see `DECISIONS.md`, P1).
 
 Requirements: Node.js 22 or newer (the skeleton uses the built-in `node:sqlite`).

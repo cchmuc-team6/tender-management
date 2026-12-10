@@ -82,8 +82,8 @@ Each entry: what was decided, who decided it (team, organizer rule or assumption
   organizers' structure (problem, product running, built with Claude, what comes next).
   Script in `docs/pitch.md`.
 - **Decided by:** Team (name); pitch text drafted by Claude (assumption, to be confirmed).
-- **Consequence:** README, pitch and demo use the new name. The app UI still shows "TenderPortal"
-  until it is renamed.
+- **Consequence:** README, pitch and demo use the new name. The app UI
+  was renamed as well (header, start screen, sign-in, browser title).
 
 ## Technical
 

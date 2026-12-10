@@ -12,7 +12,7 @@ export function SignIn({ role }: { role: Role }) {
       <form className="flex w-full max-w-[400px] flex-col gap-5 rounded-2xl border border-[#DDE1E8] bg-white p-8">
         <div className="flex items-center gap-2.5 text-[17px] font-bold">
           <Logo role={role} />
-          TenderPortal
+          Tender in the Pocket
         </div>
         <div>
           <h1 className="text-2xl font-bold">Sign in</h1>
