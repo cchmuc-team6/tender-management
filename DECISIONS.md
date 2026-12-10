@@ -165,3 +165,10 @@ Each entry: what was decided, who decided it (team, organizer rule or assumption
 - **Decided by:** Team.
 - **Consequence:** Anyone can run the chat on Fly without bringing documents. Claude combines both files
   (it asks whether the budget cap from the note also covers the optional maintenance from the PDF).
+
+### T6: Low effort for both chat steps
+
+- **Decision:** `analyzeDocuments` and `finalizeTender` call Claude with `effort: "low"` instead of `"medium"`.
+- **Decided by:** Team (the demo has two minutes).
+- **Consequence:** Measured with the sample PDF and note: analyze 10 s instead of 16.5 s, finalize 7.5 s instead
+  of 13 s. The questions stayed specific to the case.

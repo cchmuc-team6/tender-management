@@ -129,7 +129,7 @@ export async function analyzeDocuments(files: UploadedFile[], note: string): Pro
     text: `Today is ${new Date().toISOString().slice(0, 10)}.\n${note ? `The owner adds: ${note}\n` : ""}Draft the tender and ask your questions.`,
   });
   const result = await parseClaude(
-    { system: ANALYZE_SYSTEM, output_config: { effort: "medium" }, messages: [{ role: "user", content }] },
+    { system: ANALYZE_SYSTEM, output_config: { effort: "low" }, messages: [{ role: "user", content }] },
     AnalysisSchema,
     { purpose: "tender-analyze", redact: redactDocuments },
   );
@@ -155,7 +155,7 @@ export async function finalizeTender(
     `<vendor_pool>\n${JSON.stringify(pool, null, 2)}\n</vendor_pool>`,
   ].join("\n\n");
   const result = await parseClaude(
-    { system: FINALIZE_SYSTEM, output_config: { effort: "medium" }, messages: [{ role: "user", content: text }] },
+    { system: FINALIZE_SYSTEM, output_config: { effort: "low" }, messages: [{ role: "user", content: text }] },
     FinalizeSchema,
     { purpose: "tender-finalize" },
   );
