@@ -37,7 +37,8 @@ Read `docs/tender-building-blocks.md` first: it is the starting context for *wha
 
 ## Repository layout
 
-- `docs/`: domain context (`tender-building-blocks.md`).
+- `docs/`: domain context (`tender-building-blocks.md`) and data model (`data-model.md`,
+  interactive diagram `data-model.html`).
 - `images/`: images from the presentations (`intro/` for the kickoff).
 - Application code: to be decided by the team.
 
