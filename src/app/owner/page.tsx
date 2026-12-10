@@ -46,9 +46,14 @@ export default async function Tenders() {
     <>
       <PageTitle title="Tenders" intro={user.role === "CLIENT" ? `Tenders of ${user.org_name}. You can follow every step; changes are made by the tender owner.` : "Everything you own as tender owner."}>
         {user.role === "TENDER_OWNER" && (
-          <LinkButton theme="owner" href="/owner/tenders/new">
-            + New tender
-          </LinkButton>
+          <div className="flex flex-wrap gap-2">
+            <LinkButton theme="owner" href="/owner/tenders/chat">
+              Start a new tender with Claude
+            </LinkButton>
+            <LinkButton theme="owner" href="/owner/tenders/new" primary={false}>
+              Advanced form
+            </LinkButton>
+          </div>
         )}
       </PageTitle>
       <section aria-label="Key figures" className="grid grid-cols-2 gap-3 md:grid-cols-4">

@@ -192,3 +192,99 @@ Numbering note: D3, D4 and T2 to T4 are already used on other team branches
 - **Decided by:** Team (request "first version based on the mockup, we want to test it").
 - **Consequence:** Data is saved. Demo accounts use `DEMO_PASSWORD`. Two columns beyond the data
   model: `vendor_document.mime_type` (to send uploads to Claude) and `vendor_response.ai_summary`.
+
+## Chat flow (merged from branch `demo-chat-flow`)
+
+The entries below were decided on the chat branch and renumbered C1 to C8 to avoid clashes with the
+data-model entries above. References inside them to D-, T- or P-numbers mean the numbering of that branch.
+
+### C0: The chat flow feeds the data-model app
+
+- **Decision:** The chat flow is the entry point for a new tender ("Start a new tender with Claude" on the
+  owner's start page, `/owner/tenders/chat`). "Publish" creates an RFX tender in the v6.1 data model: fields
+  from the draft (title, description, location, budget, contract term, evaluation method), one open RFP stage
+  with the deadline, weighted evaluation criteria parsed from the draft ("Price 40%"), one question per
+  must-have plus the total price (all marked "drafted by Claude"), and an invitation per chosen vendor.
+  The owner then lands on the tender's detail page; vendor answers, Claude's check, evaluation and award
+  run as before. The old form stays as "Advanced form" (`/owner/tenders/new`).
+- **Decided by:** Team.
+- **Consequence:**
+  - The vendor pool for matching lives in `vendor_profile` (categories, certifications, project range) on
+    VENDOR organizations; Vendor A and Vendor C (seeded with logins) get solar EPC profiles so that the demo
+    can continue as a vendor. The 14 fictional pool vendors are added as organizations without users.
+  - Drafts between the chat steps are stored in `chat_draft` (owner only); uploaded documents are not stored.
+  - Chat API routes require a signed-in tender owner. Bridge code: `src/lib/chat-store.ts`.
+  - Sign-in is prefilled with the owner's email for the demo; the password is `DEMO_PASSWORD`.
+
+### C1: Chat-first flow, at most 3 questions, no procedure types
+
+- **Decision:** A tender starts by uploading documents into a chat. Claude drafts the tender and asks at
+  most 3 questions, only what is absolutely needed to publish. The owner then picks vendors from the
+  pool and publishes. RfI / RfP / RfQ / RfS are not shown to the user.
+- **Decided by:** Team.
+- **Consequence:** Replaces the form-heavy setup for a new tender. Claude may ask fewer than 3
+  questions (even none) when the documents are complete. The workshop artifacts in `docs/` stay as
+  domain background.
+
+### C2: Vendor matching by Claude over a fictional pool
+
+- **Decision:** Claude scores every vendor in the pool (0-100, with a reason); vendors from 60% are
+  preselected, from 40% shown. The pool is 14 fictional vendors seeded in `src/lib/db.ts`.
+- **Decided by:** Team (pool content: assumption for the demo).
+- **Consequence:** No real company data in the repo. Matching sends the whole pool in one prompt,
+  which is fine for a demo pool but needs pre-filtering for a large real pool.
+
+### C3: The tender builds itself beside the chat
+
+- **Decision:** The chat flow takes over the presentation of the `prototype-tender-chat` branch
+  (`prototypes/tender-chat/index.html`): chat on the left, a "Tender draft" pane on the right that starts
+  with "Your tender builds itself here", fills in section by section once Claude answers, marks missing
+  facts as "open, I will ask", flashes the sections the owner's answers changed and lists the matched
+  vendors with score bars and a publish button. Only the presentation is taken over; the logic stays
+  the real one (`src/lib/tender.ts`, `/api/tenders/analyze|finalize|publish`). Left out: source tags per
+  fact, editable fields, sample documents, budget presets and the post-publish vendor status.
+- **Decided by:** Team.
+- **Consequence:** The waits (measured about 18 s for analyze and 13 s for finalize) are filled by a
+  "Claude is reading your documents" bubble with timed step labels and a seconds counter, plus skeleton
+  lines in the pane. The labels advance on a timer, not on real progress; no extra Claude call, no streaming (T5).
+
+### C4: Two structured Claude calls, documents not stored
+
+- **Decision:** `analyze` and `finalize` (`src/lib/tender.ts`) are two `parseClaude` calls with
+  Zod-validated structured output, server-side only. PDFs and images go to Claude natively; `.docx` is
+  converted to text with mammoth. Uploaded files are not stored, only their names; the request log
+  (`/protokoll`) keeps only sizes and hashes of the documents.
+- **Decided by:** Team.
+- **Consequence:** Predictable JSON for the UI; the question limit is enforced in code too. Each
+  step takes a few seconds to a minute depending on document size. Upload limit 20 MB in total
+  (the proxy buffers at most 21 MB).
+
+### C5: Mock mode for offline UI testing
+
+- **Decision:** `MOCK_CLAUDE=1` returns canned results instead of calling Claude; the chat page shows
+  a "Mock mode" badge.
+- **Decided by:** Assumption (for testing without an API key).
+- **Consequence:** The demo must run with mock mode off, so Claude really runs at runtime.
+
+### C6: No streaming in the chat flow
+
+- **Decision:** The draft and the questions arrive as one structured answer, not streamed.
+- **Decided by:** Assumption (coordinator's condition: only if it fits in 15 minutes without a
+  longer total time).
+- **Consequence:** The UI shows a "Reading your documents…" indicator while Claude works.
+  Streaming would need the draft as a tool call after streamed text; possible later.
+
+### C8: Invented sample documents for the demo
+
+- **Decision:** `samples/` contains a one-page PDF, a photo-style note and a short text file for the solar park
+  case, all invented. The PDF plus the note is the demo input.
+- **Decided by:** Team.
+- **Consequence:** Anyone can run the chat on Fly without bringing documents. Claude combines both files
+  (it asks whether the budget cap from the note also covers the optional maintenance from the PDF).
+
+### C7: Low effort for both chat steps
+
+- **Decision:** `analyzeDocuments` and `finalizeTender` call Claude with `effort: "low"` instead of `"medium"`.
+- **Decided by:** Team (the demo has two minutes).
+- **Consequence:** Measured with the sample PDF and note: analyze 10 s instead of 16.5 s, finalize 7.5 s instead
+  of 13 s. The questions stayed specific to the case.

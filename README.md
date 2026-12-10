@@ -13,14 +13,21 @@ First context for *what* we build: the building blocks from the workshop in
 
 ## What it does
 
-_TODO: Short description of the demo flow._
+A tender owner drops the documents they have (requirements PDF, a photo of a handwritten note, emails)
+into a chat. Claude drafts the tender beside the chat, asks at most three questions and suggests matching
+vendors. One click publishes it as a full tender with stage, criteria and questions to vendors; vendors
+answer in the portal, Claude checks every answer, and the owner evaluates and awards.
 
 ## How Claude is used
 
 Claude is called server-side only (`src/lib/ai.ts`, via `parseClaude` in `src/lib/claude.ts`);
 the API key never reaches the browser.
 
-- **Draft a tender** (`/owner/tenders/new`): the tender owner pastes a project description and can
+- **Start a tender in a chat** (`/owner/tenders/chat`, `src/lib/tender.ts`): Claude reads the uploaded
+  documents (PDF, images, Word, text), drafts the tender and asks at most 3 questions; after the answers it
+  merges them in and scores every vendor of the pool (0-100, with a reason). "Publish" stores the tender
+  with an open RFP stage, criteria and questions and invites the chosen vendors (`src/lib/chat-store.ts`).
+- **Draft a tender with the advanced form** (`/owner/tenders/new`): the tender owner pastes a project description and can
   attach PDFs or images. Claude fills the RFx fields, the four stages (RFI, RFS, RFP, RFQ), the
   evaluation criteria with weights and the questions to vendors with measurable acceptance criteria.
   Everything stays editable in the form.
@@ -34,6 +41,8 @@ the API key never reaches the browser.
 
 - All data lives in one SQLite file `data/app.db` on the server (ignored by git); uploads in
   `data/uploads`. On Fly.io the disk is ephemeral: after a restart the demo data is seeded again.
+- Documents uploaded in the chat are sent once to Claude and not stored; the draft and the vendor
+  invitations are stored in SQLite.
 - Data sent to Claude: the tender texts and the vendor's answers and attachments, only when a
   draft or a check runs. Every call is logged (purpose, tokens, cost) at `/protokoll`.
 - Passwords and one-time set-up links are stored only as scrypt hashes; sessions are signed
@@ -50,7 +59,7 @@ cp .env.example .env.local   # set ANTHROPIC_API_KEY and DEMO_PASSWORD
 npm run dev
 ```
 
-Open http://localhost:3000 and sign in. Without `ANTHROPIC_API_KEY` the app runs; only the Claude
+Open http://localhost:3000 and sign in (the owner email is prefilled). Without `ANTHROPIC_API_KEY` the app runs; only the Claude
 steps show a clear message. Without `DEMO_PASSWORD` a random password is printed to the server log.
 Delete `data/` to start again with fresh demo data.
 
@@ -66,16 +75,19 @@ Delete `data/` to start again with fresh demo data.
 
 ### Demo path
 
-1. Owner: open RFX-2026-001 (solar park, RFP stage open). Stage tabs show the fields of each stage.
-2. Vendor C: answer the RFP questions, attach documents, submit; Claude checks the answers.
-3. Owner: "Evaluate vendors" shows answers side by side, Claude's checks and proposed scores;
+1. Owner: "Start a new tender with Claude", upload `samples/solar-park-requirements.pdf` and
+   `samples/mayor-note.jpg`, answer the questions, keep the suggested vendors, publish. The new
+   tender opens with its RFP stage, criteria and questions; Vendor A and Vendor C are invited.
+2. Owner: open RFX-2026-001 (solar park, RFP stage open). Stage tabs show the fields of each stage.
+3. Vendor C: answer the RFP questions, attach documents, submit; Claude checks the answers.
+4. Owner: "Evaluate vendors" shows answers side by side, Claude's checks and proposed scores;
    set final scores and award.
-4. Vendor B: set the password via the link, accept participation, confirm NDA and no conflict
+5. Vendor B: set the password via the link, accept participation, confirm NDA and no conflict
    of interest (stored with name, time and NDA version).
 
 ## Libraries
 
-Next.js 16 (App Router), React 19, TypeScript, Tailwind CSS 4, zod, `@anthropic-ai/sdk`,
+Next.js 16 (App Router), React 19, TypeScript, Tailwind CSS 4, zod, `@anthropic-ai/sdk`, mammoth (Word files in the chat),
 Node's built-in `node:sqlite` and `node:crypto` (scrypt). Playwright for the demo recording.
 
 ## Team

@@ -213,11 +213,32 @@ CREATE TABLE IF NOT EXISTS criterion_score (
   scored_at TEXT,
   UNIQUE (response_id, criterion_id)
 );
+CREATE TABLE IF NOT EXISTS vendor_profile (
+  org_id INTEGER PRIMARY KEY REFERENCES organization(org_id),
+  city TEXT NOT NULL,
+  country TEXT NOT NULL,
+  categories TEXT NOT NULL,
+  capabilities TEXT NOT NULL,
+  certifications TEXT NOT NULL,
+  employees INTEGER NOT NULL,
+  min_project_eur REAL NOT NULL,
+  max_project_eur REAL NOT NULL
+);
+CREATE TABLE IF NOT EXISTS chat_draft (
+  draft_id INTEGER PRIMARY KEY,
+  owner_user_id INTEGER NOT NULL REFERENCES user(user_id),
+  data_json TEXT NOT NULL,
+  questions_json TEXT NOT NULL,
+  answers_json TEXT,
+  source_files TEXT NOT NULL,
+  rfx_id TEXT REFERENCES rfx(rfx_id),
+  created_at TEXT NOT NULL
+);
 `;
 
 /** Tables in delete order (children first), used by resetData. */
 const TABLES = [
-  "criterion_score", "ai_assessment", "response_attachment", "answer", "vendor_response", "vendor_document",
+  "chat_draft", "vendor_profile", "criterion_score", "ai_assessment", "response_attachment", "answer", "vendor_response", "vendor_document",
   "participation_consent", "vendor_participation", "stage_question", "evaluation_criterion", "rfx_stage",
   "field_config", "rfx", "password_setup", "user", "organization",
 ];

@@ -16,7 +16,7 @@ export default function SignIn() {
         <h1 className="text-lg font-bold">Sign in</h1>
         <label className={labelClass}>
           Email
-          <input name="email" type="email" autoComplete="username" required className={inputClass} />
+          <input name="email" type="email" autoComplete="username" defaultValue="owner@example.com" required className={inputClass} />
         </label>
         <label className={labelClass}>
           Password
@@ -26,7 +26,7 @@ export default function SignIn() {
         <button type="submit" disabled={pending} className="min-h-11 rounded-lg font-semibold text-white disabled:opacity-60" style={{ background: THEME_COLOR.owner.main }}>
           {pending ? "Signing in…" : "Sign in"}
         </button>
-        <p className="text-xs text-[#566074]">Vendors get their access from the tender owner by a one-time link.</p>
+        <p className="text-xs text-[#566074]">Vendors get their access from the tender owner by a one-time link. Demo: the email is filled in for the tender owner; the password is the DEMO_PASSWORD of this server.</p>
       </form>
     </main>
   );
