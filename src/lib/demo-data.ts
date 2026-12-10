@@ -17,6 +17,8 @@ export const ROUTES = {
   ownerTender: "/owner/tenders/a1",
   ownerEvaluation: "/owner/tenders/a1/evaluation",
   ownerSetup: "/owner/tenders/new",
+  ownerStages: "/owner/tenders/setup",
+  ownerPublished: (id: number) => `/owner/tenders/published/${id}`,
   ownerTeam: "/owner/team",
   vendorHome: "/vendor",
   vendorTerms: "/vendor/tenders/a2/terms",

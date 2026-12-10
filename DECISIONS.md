@@ -18,6 +18,33 @@ Each entry: what was decided, who decided it (team, organizer rule or assumption
 - **Decided by:** Team.
 - **Consequence:** Tagline at the top of `README.md`; opens the demo.
 
+### D3: Chat-first flow, at most 3 questions, no procedure types
+
+- **Decision:** A tender starts by uploading documents into a chat. Claude drafts the tender and asks at
+  most 3 questions, only what is absolutely needed to publish. The owner then picks vendors from the
+  pool and publishes. RfI / RfP / RfQ / RfS are not shown to the user.
+- **Decided by:** Team.
+- **Consequence:** Replaces the form-heavy setup for a new tender. Claude may ask fewer than 3
+  questions (even none) when the documents are complete. The workshop artifacts in `docs/` stay as
+  domain background.
+
+### D4: Vendor matching by Claude over a fictional pool
+
+- **Decision:** Claude scores every vendor in the pool (0-100, with a reason); vendors from 60% are
+  preselected, from 40% shown. The pool is 14 fictional vendors seeded in `src/lib/db.ts`.
+- **Decided by:** Team (pool content: assumption for the demo).
+- **Consequence:** No real company data in the repo. Matching sends the whole pool in one prompt,
+  which is fine for a demo pool but needs pre-filtering for a large real pool.
+
+### D5: The chat flow is the demo line
+
+- **Decision:** The live demo shows the chat flow: start screen, "Start a new tender with Claude",
+  upload, at most 3 questions, vendor scores, publish, the tender in the owner's list.
+  The other portal screens (P1) stay as the frame around it, but are not part of the 2-minute demo.
+- **Decided by:** Team.
+- **Consequence:** The chat replaces "New tender" (`/owner/tenders/new`); the old setup form moved
+  to `/owner/tenders/setup` ("Advanced setup"). Work goes into keeping this path stable first.
+
 ## Technical
 
 ### T1: Stack
@@ -37,6 +64,32 @@ Each entry: what was decided, who decided it (team, organizer rule or assumption
 - **Consequence:** Working app and deployment path within minutes; everything built for the tender
   use case comes in later commits. The organizers allowed boilerplate and templates (mail of 5 Dec).
   How it works: `docs/skeleton.md`.
+
+### T3: Two structured Claude calls, documents not stored
+
+- **Decision:** `analyze` and `finalize` (`src/lib/tender.ts`) are two `parseClaude` calls with
+  Zod-validated structured output, server-side only. PDFs and images go to Claude natively; `.docx` is
+  converted to text with mammoth. Uploaded files are not stored, only their names; the request log
+  (`/protokoll`) keeps only sizes and hashes of the documents.
+- **Decided by:** Team.
+- **Consequence:** Predictable JSON for the UI; the question limit is enforced in code too. Each
+  step takes a few seconds to a minute depending on document size. Upload limit 20 MB in total
+  (the proxy buffers at most 21 MB).
+
+### T4: Mock mode for offline UI testing
+
+- **Decision:** `MOCK_CLAUDE=1` returns canned results instead of calling Claude; the chat page shows
+  a "Mock mode" badge.
+- **Decided by:** Assumption (for testing without an API key).
+- **Consequence:** The demo must run with mock mode off, so Claude really runs at runtime.
+
+### T5: No streaming in the chat flow
+
+- **Decision:** The draft and the questions arrive as one structured answer, not streamed.
+- **Decided by:** Assumption (coordinator's condition: only if it fits in 15 minutes without a
+  longer total time).
+- **Consequence:** The UI shows a "Reading your documents…" indicator while Claude works.
+  Streaming would need the draft as a tool call after streamed text; possible later.
 
 ## Prototype
 
@@ -63,7 +116,9 @@ Each entry: what was decided, who decided it (team, organizer rule or assumption
 - **Decision:** All tenders, vendors, scores and texts come from `src/lib/demo-data.ts`; SQLite
   is not used by the prototype. Inputs (stages, checkboxes, award choice) only live in the page.
 - **Decided by:** Assumption.
-- **Consequence:** Nothing is saved; a reload resets every screen. The data model
+- **Consequence:** Nothing is saved; a reload resets every screen. Exception since D5: the chat
+  flow stores tenders, vendors and invitations in SQLite, and published tenders appear in the
+  owner's list above the sample rows. The data model
   (`docs/data-model.md` on branch `claude/inspiring-dirac-rnhwd4`) is not wired in yet.
 
 ### P4: One Claude call on the evaluation screen

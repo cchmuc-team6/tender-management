@@ -27,7 +27,14 @@ export default function Home() {
           Vendor
         </Link>
       </div>
-      <p className="text-xs text-[#566074]">Click-through prototype with sample data.</p>
+      <Link
+        href={ROUTES.ownerSetup}
+        className="flex min-h-14 items-center justify-center rounded-xl border-2 px-7 text-base font-semibold"
+        style={{ borderColor: ROLE_COLOR.owner.main, color: ROLE_COLOR.owner.text }}
+      >
+        Start a new tender with Claude →
+      </Link>
+      <p className="text-xs text-[#566074]">Upload your documents, answer at most 3 questions, publish.</p>
     </main>
   );
 }

@@ -17,7 +17,7 @@ export default function OwnerTender() {
         <div className="flex flex-wrap items-center justify-between gap-3">
           <h1 className="text-2xl font-bold">Tender A1: Facility management services 2027</h1>
           <div className="flex flex-wrap gap-2">
-            <SecondaryButton role="owner" href={ROUTES.ownerSetup}>
+            <SecondaryButton role="owner" href={ROUTES.ownerStages}>
               Edit tender and stages
             </SecondaryButton>
             <SecondaryButton role="owner">Export tender file</SecondaryButton>

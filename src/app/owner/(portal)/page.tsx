@@ -1,8 +1,35 @@
+import { connection } from "next/server";
 import Link from "next/link";
 import { Card, H2, Muted, Pill, PrimaryButton } from "@/components/ui";
-import { OWNER_ALERTS, OWNER_KPIS, OWNER_TENDERS, ROUTES } from "@/lib/demo-data";
+import { listPublished } from "@/lib/db";
+import { OWNER_ALERTS, OWNER_KPIS, OWNER_TENDERS, ROUTES, type Pill as PillData } from "@/lib/demo-data";
 
-export default function OwnerHome() {
+
+type Row = { name: string; sub: string; client: string; phase: PillData; vendors: string; deadline: string; funding: PillData; href: string };
+
+/** Tenders published through the chat flow, shown above the sample rows. */
+function publishedRows(): Row[] {
+  return listPublished().map((t) => {
+    const data = t.data as { deadline?: string | null };
+    return {
+      name: `Tender #${t.id}`,
+      sub: t.title,
+      client: "Company ABC",
+      phase: { label: "Published", kind: "active" },
+      vendors: `${t.invitations.length} invited`,
+      deadline: data.deadline ?? "open",
+      funding: { label: "Not checked", kind: "idle" },
+      href: ROUTES.ownerPublished(t.id),
+    };
+  });
+}
+
+// Reads the database or env per request: render at request time, no prerendering.
+export const instant = false;
+
+export default async function OwnerHome() {
+  await connection();
+  const rows: Row[] = [...publishedRows(), ...OWNER_TENDERS];
   return (
     <>
       <div className="flex flex-wrap items-end justify-between gap-4">
@@ -11,7 +38,7 @@ export default function OwnerHome() {
           <Muted>Everything you own or co-manage with Beratungsfirma XY.</Muted>
         </div>
         <PrimaryButton role="owner" href={ROUTES.ownerSetup}>
-          + New tender
+          + New tender with Claude
         </PrimaryButton>
       </div>
 
@@ -49,7 +76,7 @@ export default function OwnerHome() {
               </tr>
             </thead>
             <tbody>
-              {OWNER_TENDERS.map((t) => (
+              {rows.map((t) => (
                 <tr key={t.name} className="border-t border-[#ECEEF2] hover:bg-[#F8F9FB]">
                   <td className="py-3 pr-3">
                     <Link href={t.href} className="block">
