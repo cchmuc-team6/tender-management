@@ -140,7 +140,7 @@ Numbering note: D3, D4 and T2 to T4 are already used on other team branches
   (`docs/pm/tender-portal-ui-draft.html` on branch `claude/confident-maxwell-psi6ci`, 12 screens).
   Each screen is its own Next.js route (`/owner/...`, `/vendor/...`), navigation follows the draft.
   It is not the final application.
-- **Decided by:** Assumption (task from the coordinator, Fred's go).
+- **Decided by:** Assumption (task and go-ahead from the coordinator).
 - **Consequence:** The team can click through both roles and discuss scope on real pages;
   buttons without a target in the draft do nothing.
 
