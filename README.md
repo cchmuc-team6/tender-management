@@ -120,6 +120,7 @@ Team 6 at the Claude Impact Lab Munich, 10 December 2026.
 
 - Stefan: product owner and pitch
 - Jaime: quality manager and process owner
+- Micha: domain expert
 
 _More names to be added by the team._
 
