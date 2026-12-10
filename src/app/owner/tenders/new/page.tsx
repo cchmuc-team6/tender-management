@@ -8,7 +8,9 @@ export const instant = false;
 /** New tender: the owner gives a title and the project description; Claude fills the rest (DECISIONS.md D8). */
 export default async function NewTender() {
   await requireUser("TENDER_OWNER");
-  const clients = db().prepare("SELECT org_id, name FROM organization WHERE org_type = 'CLIENT' ORDER BY name").all() as { org_id: number; name: string }[];
+  // node:sqlite rows have a null prototype, which React cannot pass to a client component: copy into plain objects.
+  const rows = db().prepare("SELECT org_id, name FROM organization WHERE org_type = 'CLIENT' ORDER BY name").all() as { org_id: number; name: string }[];
+  const clients = rows.map((r) => ({ org_id: r.org_id, name: r.name }));
   return (
     <>
       <Breadcrumb href="/owner" label="Tenders" current="New tender" />
