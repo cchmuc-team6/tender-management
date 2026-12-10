@@ -72,6 +72,14 @@ Restart `npm run dev` afterwards. To click through the chat without a key, start
 `MOCK_CLAUDE=1 npm run dev` (canned answers, marked "Mock mode"; never for the demo). Without the key, these buttons show a clear message instead
 of a result. Leave `BASIC_AUTH_*` empty to run without login locally.
 
+### Sample documents
+
+`samples/` holds invented test documents for the chat (no real company data):
+
+- `solar-park-requirements.pdf`: one-page statement of requirements for a solar park on a former landfill (main demo case).
+- `mayor-note.jpg`: photo-style handwritten note with budget cap and deadline; upload it together with the PDF to show that Claude reads images too.
+- `short-request.txt`: short plain-text fallback.
+
 ### Screens
 
 Start at http://localhost:3000 and pick a role; there is no real sign-in.

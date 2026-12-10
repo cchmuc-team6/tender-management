@@ -157,3 +157,11 @@ Each entry: what was decided, who decided it (team, organizer rule or assumption
   `/example`; `/` is now the TenderPortal start screen.
 - **Decided by:** Assumption.
 - **Consequence:** The example still proves the Claude building blocks and can be deleted later.
+
+### P8: Invented sample documents for the demo
+
+- **Decision:** `samples/` contains a one-page PDF, a photo-style note and a short text file for the solar park
+  case, all invented. The PDF plus the note is the demo input.
+- **Decided by:** Team.
+- **Consequence:** Anyone can run the chat on Fly without bringing documents. Claude combines both files
+  (it asks whether the budget cap from the note also covers the optional maintenance from the PDF).
