@@ -88,3 +88,12 @@ Each entry: what was decided, who decided it (team, organizer rule or assumption
   `/example`; `/` is now the TenderPortal start screen.
 - **Decided by:** Assumption.
 - **Consequence:** The example still proves the Claude building blocks and can be deleted later.
+
+### P7: Chat-first tender creation as a standalone UI prototype
+
+- **Decision:** The idea "upload documents, answer at most three questions, publish to matching
+  vendors" is kept as a single HTML file in `prototypes/tender-chat/`, separate from the Next.js app.
+  Extraction and vendor matching are simulated with sample data.
+- **Decided by:** Assumption (a quick way to test the idea before wiring it to the Claude API).
+- **Consequence:** It is not part of the demo path yet. To make it real, the extraction step must
+  call Claude server-side through `src/lib/claude.ts`, and the vendors must come from the app's data.
