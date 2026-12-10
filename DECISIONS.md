@@ -65,6 +65,16 @@ Each entry: what was decided, who decided it (team, organizer rule or assumption
   the workshop names. The name "Solarpark Hofwiesen", all prices (EUR/kWp), performance ratios
   and certificate gaps are invented for the demo (assumption).
 
+### D5: README problem statement and data overview
+
+- **Decision:** The README states the problem as scattered tender work (e-mail, shared drives,
+  spreadsheets) for tender owners and vendors, describes the demo flow with the PV scenario, and
+  lists in one table where each kind of data is processed and stored.
+- **Decided by:** Assumption (drafted by Claude from the workshop context and the code); to be
+  confirmed by the team.
+- **Consequence:** The problem sentence and the data table are ready for the demo; the team only
+  adds its names. The data table must be updated when the prototype starts saving data.
+
 ## Technical
 
 ### T1: Stack
