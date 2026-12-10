@@ -59,6 +59,11 @@ Each entry: what was decided, who decided it (team, organizer rule or assumption
   draft an RfS from a short project description, compare incoming offers, and check required
   certificates for gaps. Demo data is fictional; no real company data. Other domains are
   possible later but not built for the demo.
+- **Applied (prototype):** `src/lib/demo-data.ts` and the page texts now use this scenario: Tender A1
+  "Solarpark Hofwiesen 20 MWp: EPC contract" (RFP), A2 O&M services (RFI), A3 transformer stations
+  20 kV (RFQ), A0 yield assessment and soil survey (awarded). Company ABC and Vendors A to C keep
+  the workshop names. The name "Solarpark Hofwiesen", all prices (EUR/kWp), performance ratios
+  and certificate gaps are invented for the demo (assumption).
 
 ## Technical
 

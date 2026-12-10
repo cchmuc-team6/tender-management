@@ -80,7 +80,7 @@ export default function TenderSetup() {
       <Card className="grid gap-4 md:grid-cols-2">
         <label className="flex flex-col gap-1.5 font-semibold">
           Tender name
-          <input type="text" defaultValue="Facility management services 2027" className={input} />
+          <input type="text" defaultValue="Solarpark Hofwiesen 20 MWp: EPC contract" className={input} />
         </label>
         <label className="flex flex-col gap-1.5 font-semibold">
           Auftraggeber

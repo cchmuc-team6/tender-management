@@ -9,7 +9,7 @@ export default function VendorTender() {
     <>
       <div className="flex flex-col gap-1">
         <Breadcrumb href={ROUTES.vendorHome} label="My tenders" current="Tender A1" />
-        <h1 className="text-2xl font-bold">Tender A1: Facility management services 2027</h1>
+        <h1 className="text-2xl font-bold">Tender A1: Solarpark Hofwiesen 20 MWp: EPC contract</h1>
         <Muted>Issued by Company ABC. You are taking part as Vendor A.</Muted>
       </div>
 
@@ -20,7 +20,7 @@ export default function VendorTender() {
         <div className="flex-1">
           <strong>Projektbeschreibung was updated to version 3.</strong>
           <br />
-          <span className="text-[#566074]">Changed on 02 Nov 2026: the scope now includes the third site.</span>
+          <span className="text-[#566074]">Changed on 02 Nov 2026: grid connection changed to 20 kV, cable route to the substation added.</span>
         </div>
         <a href="#" className="font-semibold text-[#0B6B63] underline">
           View changes
@@ -40,23 +40,23 @@ export default function VendorTender() {
             <div className="mt-4 flex flex-col gap-4">
               <label className="flex flex-col gap-1.5 font-semibold">
                 Proposal title
-                <input type="text" defaultValue="Facility management services, proposal Vendor A" className={input} />
+                <input type="text" defaultValue="Solarpark Hofwiesen EPC, proposal Vendor A" className={input} />
               </label>
               <label className="flex flex-col gap-1.5 font-semibold">
                 Executive summary
                 <textarea
                   rows={4}
-                  placeholder="Describe your approach, team and service levels."
+                  placeholder="Describe your technical concept, module and inverter choice, schedule and guaranteed performance ratio."
                   className="rounded-lg border border-[#C5CBD6] p-3 font-normal"
                 />
               </label>
               <div className="grid gap-4 md:grid-cols-2">
                 <label className="flex flex-col gap-1.5 font-semibold">
-                  Indicative annual price (EUR, net)
-                  <input type="text" placeholder="e.g. 480,000" className={input} />
+                  Price (EUR/kWp, net)
+                  <input type="text" placeholder="e.g. 505" className={input} />
                 </label>
                 <label className="flex flex-col gap-1.5 font-semibold">
-                  Earliest start date
+                  Commissioning date
                   <input type="text" placeholder="DD.MM.YYYY" className={input} />
                 </label>
               </div>
@@ -137,7 +137,7 @@ export default function VendorTender() {
               <SecondaryButton role="vendor">Send question</SecondaryButton>
             </div>
             <div className="rounded-lg bg-[#F8F9FB] p-3">
-              <div>Does the scope include the parking garage?</div>
+              <div>Does the scope include the 3.2 km 20 kV cable route to the substation?</div>
               <Pill pill={{ label: "Awaiting answer", kind: "warn" }} />
             </div>
             <Muted className="text-xs">

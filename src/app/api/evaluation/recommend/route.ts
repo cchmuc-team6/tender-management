@@ -30,7 +30,7 @@ export async function POST() {
   const result = await parseClaude(
     {
       system:
-        "You support a tender owner in a public or private procurement (RFP stage). Recommend one vendor for the award " +
+        "You support a tender owner in the procurement of an EPC contract for a ground-mounted solar power plant (RFP stage). Recommend one vendor for the award " +
         "based on the weighted scores and the notes. Write neutral, factual reasons that can be sent to all vendors. " +
         "Name compliance risks that must be resolved before the award. Use only the facts given.",
       output_config: { effort: "low" },
