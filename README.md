@@ -1,5 +1,7 @@
 # Tender Management
 
+> Simple, fast tender management for all players.
+
 Built by Team 6 at the Claude Impact Lab Munich (10 December 2026).
 
 ## Problem

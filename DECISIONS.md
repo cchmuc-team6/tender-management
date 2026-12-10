@@ -12,6 +12,12 @@ Each entry: what was decided, who decided it (team, organizer rule or assumption
 - **Consequence:** Scope questions start from these stakeholders, roles and artifacts; the open
   points listed there still need answers.
 
+### D2: Pitch sentence
+
+- **Decision:** "Simple, fast tender management for all players."
+- **Decided by:** Team.
+- **Consequence:** Tagline at the top of `README.md`; opens the demo.
+
 ## Technical
 
 _None yet._
