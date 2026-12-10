@@ -3,7 +3,7 @@
  * Switch the language for the demo here (e.g. German for a Munich business), not in the code.
  */
 export const TEXT = {
-  noApiKey: "No API key. Set ANTHROPIC_API_KEY on the server.",
+  noApiKey: "Claude is not configured: set ANTHROPIC_API_KEY in .env.local and restart the server (see README). All other screens work without it.",
   invalidApiKey: "Claude rejected the API key. Check ANTHROPIC_API_KEY on the server.",
   rateLimited: "Too many requests to Claude, please wait a moment.",
   badRequest: (detail: string) => `Claude rejected the request: ${detail}`,
