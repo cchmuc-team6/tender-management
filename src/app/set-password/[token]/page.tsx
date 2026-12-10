@@ -15,7 +15,7 @@ export default async function SetPassword({ params }: PageProps<"/set-password/[
     <main className="flex min-h-screen items-center justify-center bg-[#F4F5F8] p-6 text-sm text-[#101A2E]">
       <div className="flex w-full max-w-sm flex-col gap-4 rounded-2xl border border-[#DDE1E8] bg-white p-8">
         <div className="flex items-center gap-2 text-xl font-bold">
-          <Logo theme="vendor" /> TenderPortal
+          <Logo theme="vendor" /> Tender in the Pocket
         </div>
         <h1 className="text-lg font-bold">Set your password</h1>
         {!setup ? (

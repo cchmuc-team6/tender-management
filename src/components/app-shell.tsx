@@ -44,9 +44,9 @@ export function AppShell({
             <path d="M3 5h14M3 10h14M3 15h14" stroke="#3F4856" strokeWidth="2" strokeLinecap="round" />
           </svg>
         </button>
-        <Link href={nav[0]?.href ?? "/"} className="flex items-center gap-2 text-[17px] font-bold">
+        <Link href={nav[0]?.href ?? "/"} className="flex items-center gap-2 whitespace-nowrap text-[17px] font-bold">
           <Logo theme={theme} />
-          TenderPortal
+          Tender in the Pocket
         </Link>
         <div className="flex-1" />
         <form action={signOut}>

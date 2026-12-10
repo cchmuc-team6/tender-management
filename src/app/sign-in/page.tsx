@@ -11,7 +11,7 @@ export default function SignIn() {
     <main className="flex min-h-screen items-center justify-center bg-[#F4F5F8] p-6 text-sm text-[#101A2E]">
       <form action={action} className="flex w-full max-w-sm flex-col gap-4 rounded-2xl border border-[#DDE1E8] bg-white p-8">
         <div className="flex items-center gap-2 text-xl font-bold">
-          <Logo theme="owner" /> TenderPortal
+          <Logo theme="owner" /> Tender in the Pocket
         </div>
         <h1 className="text-lg font-bold">Sign in</h1>
         <label className={labelClass}>

@@ -1,12 +1,16 @@
-# Tender Management
+# Tender in the Pocket
 
 > Simple, fast tender management for all players.
 
-Built by Team 6 at the Claude Impact Lab Munich (10 December 2026).
+A tender management tool, built by Team 6 at the Claude Impact Lab Munich (10 December 2026).
+Two-minute pitch and demo script: [docs/pitch.md](docs/pitch.md).
 
 ## Problem
 
-_TODO: One sentence on the problem and who it helps._
+Tenders run through e-mail, shared drives and spreadsheets: the tender owner loses track of which
+vendor answered which request (RfI, RfS, RfP, RfQ), which certificates are missing or expire, and
+why a vendor was chosen. Vendors lose time on the same paperwork in every tender. Tender in the Pocket gives
+both sides one place for the whole process, and Claude does the reading and comparing.
 
 First context for *what* we build: the building blocks from the workshop in
 [docs/tender-building-blocks.md](docs/tender-building-blocks.md).
@@ -92,7 +96,12 @@ Node's built-in `node:sqlite` and `node:crypto` (scrypt). Playwright for the dem
 
 ## Team
 
-_TODO: Team members._
+Team 6 at the Claude Impact Lab Munich, 10 December 2026.
+
+- Stefan: product owner and pitch
+- Jaime: quality manager and process owner
+- Micha: domain expert
+- Ugi: product manager
 
 ## License
 

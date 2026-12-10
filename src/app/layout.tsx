@@ -2,8 +2,8 @@ import type { Metadata } from "next";
 import "./globals.css";
 
 export const metadata: Metadata = {
-  title: "TenderPortal",
-  description: "Click-through prototype of the TenderPortal tender management app",
+  title: "Tender in the Pocket",
+  description: "Click-through prototype of the Tender in the Pocket tender management app",
 };
 
 export default function RootLayout({ children }: LayoutProps<"/">) {

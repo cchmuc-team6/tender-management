@@ -18,6 +18,53 @@ Each entry: what was decided, who decided it (team, organizer rule or assumption
 - **Decided by:** Team.
 - **Consequence:** Tagline at the top of `README.md`; opens the demo.
 
+### D3: Meaning of the four tender request types
+
+- **Decision:** The tool supports the four request types from the workshop, with these meanings:
+  - **RfI (Request for Information):** non-binding market survey; who are the vendors and what can
+    they do. Usually without prices; used to shortlist vendors.
+  - **RfS (Request for Specification):** clarify and fix the requirements / specification of the
+    service. We follow the workshop card ("Specification"), not the other common reading
+    "Request for Solution".
+  - **RfP (Request for Proposal):** formal proposal against defined requirements (solution,
+    approach, team, references, price); evaluated on several criteria.
+  - **RfQ (Request for Quotation):** price quote for a fully specified scope; price is the main
+    criterion.
+- **Decided by:** Assumption (based on the workshop cards in `docs/tender-building-blocks.md`);
+  to be confirmed by the team.
+- **Consequence:** Each type can get its own template, fields and evaluation criteria in the tool.
+  Still open: whether the types run as a fixed sequence (e.g. RfI → RfS → RfP → RfQ) or are
+  chosen per tender, and which evidence (approvals, supporting documents, certificates) each type
+  requires.
+
+### D4: Demo scenario is a solar power plant (PV) procurement
+
+- **Decision:** The demo uses the procurement of a ground-mounted solar power plant as its example
+  tender. The client (AG) is the project developer / plant owner buying the plant and its
+  services; the state support auction (EEG tender by the Bundesnetzagentur) is out of scope.
+- **Why:** A PV plant has several parallel work packages (EPC, modules, inverters, mounting
+  structure / trackers, grid connection, battery storage, O&M), clear comparable numbers
+  (price per Wp, yield forecast P50/P90, performance ratio, degradation, warranties) and well
+  defined evidence (e.g. IEC 61215 / IEC 61730 for modules, IEC 62446 for commissioning, unit
+  and plant certificates under VDE-AR-N 4110 / 4120 for grid connection). This fits the
+  "Evidence" box of the workshop building blocks and lets the demo show all four request types:
+  - **RfI:** which EPC contractors or module makers have capacity and references.
+  - **RfS:** the specification (size in MWp/MWac, layout, component classes, grid connection,
+    required performance ratio).
+  - **RfP:** full EPC or O&M proposals with concept, schedule, guarantees and price.
+  - **RfQ:** price quotes for fully specified components (e.g. modules in EUR/Wp).
+- **Decided by:** Team.
+- **Consequence:** Demo data, templates and Claude prompts are written for this scenario first
+  (e.g. "20 MWp ground-mounted PV in Bavaria, 20 kV grid connection"). Claude features to show:
+  draft an RfS from a short project description, compare incoming offers, and check required
+  certificates for gaps. Demo data is fictional; no real company data. Other domains are
+  possible later but not built for the demo.
+- **Applied (prototype):** `src/lib/demo-data.ts` and the page texts now use this scenario: Tender A1
+  "Solarpark Hofwiesen 20 MWp: EPC contract" (RFP), A2 O&M services (RFI), A3 transformer stations
+  20 kV (RFQ), A0 yield assessment and soil survey (awarded). Company ABC and Vendors A to C keep
+  the workshop names. The name "Solarpark Hofwiesen", all prices (EUR/kWp), performance ratios
+  and certificate gaps are invented for the demo (assumption).
+
 Numbering note: D3, D4 and T2 to T4 are already used on other team branches
 (`claude/brave-turing-iudm5z`, `claude/gracious-wright-t0ki8g`), so the data model entries start at D5 and T5.
 
@@ -103,6 +150,40 @@ Numbering note: D3, D4 and T2 to T4 are already used on other team branches
   (`CriterionScore.final_score`, `scored_by_user_id`).
 - **Decided by:** Assumption, to be confirmed by the team.
 - **Consequence:** Human in the loop for the award; traceable who decided.
+
+### D13: README problem statement and data overview
+
+- **Decision:** The README states the problem as scattered tender work (e-mail, shared drives,
+  spreadsheets) for tender owners and vendors, describes the demo flow with the PV scenario, and
+  lists in one table where each kind of data is processed and stored.
+- **Decided by:** Assumption (drafted by Claude from the workshop context and the code); to be
+  confirmed by the team.
+- **Consequence:** The problem sentence and the data table are ready for the demo; the team only
+  adds its names. The data table must be updated when the prototype starts saving data.
+
+### D14: Product name and pitch
+
+- **Decision:** The product is called **Tender in the Pocket**. The pitch addresses tender owners,
+  vendors, consultants and management separately; the two-minute demo script follows the
+  organizers' structure (problem, product running, built with Claude, what comes next).
+  Script in `docs/pitch.md`.
+- **Decided by:** Team (name); pitch text drafted by Claude (assumption, to be confirmed).
+- **Consequence:** README, pitch and demo use the new name. The app UI
+  was renamed as well (header, start screen, sign-in, browser title).
+
+### D15: Pitch as a page inside the app, only the evaluation runs live
+
+- **Decision:** The pitch is the route `/pitch` in the app, not a slide file: six full-screen
+  sections (title, problem, scenario, live evaluation, built with Claude, next steps), navigated
+  with the arrow keys. Only the evaluation section calls Claude live, through the same API route as
+  the evaluation screen; everything else is static.
+- **Decided by:** Team, knowing the organizer rule "no slides" for the demo; to be cleared with the
+  organizers before it is used in the jury demo.
+- **Consequence:** The live part needs `ANTHROPIC_API_KEY` on the server; without it the section
+  shows a clear message. "Open the app" leads from the pitch into the product.
+- **Update (merge into `demo-merged`):** `/pitch` was removed together with the click-through
+  prototype (P7): it read the prototype's sample data and its evaluation route, which no longer exist.
+  The pitch script stays in `docs/pitch.md`.
 
 ## Technical
 
