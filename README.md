@@ -123,8 +123,6 @@ Team 6 at the Claude Impact Lab Munich, 10 December 2026.
 - Micha: domain expert
 - Ugi: product manager
 
-_More names to be added by the team._
-
 ## License
 
 MIT, see [LICENSE](LICENSE).
