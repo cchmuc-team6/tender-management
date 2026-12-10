@@ -37,6 +37,29 @@ Each entry: what was decided, who decided it (team, organizer rule or assumption
   chosen per tender, and which evidence (approvals, supporting documents, certificates) each type
   requires.
 
+### D4: Demo scenario is a solar power plant (PV) procurement
+
+- **Decision:** The demo uses the procurement of a ground-mounted solar power plant as its example
+  tender. The client (AG) is the project developer / plant owner buying the plant and its
+  services; the state support auction (EEG tender by the Bundesnetzagentur) is out of scope.
+- **Why:** A PV plant has several parallel work packages (EPC, modules, inverters, mounting
+  structure / trackers, grid connection, battery storage, O&M), clear comparable numbers
+  (price per Wp, yield forecast P50/P90, performance ratio, degradation, warranties) and well
+  defined evidence (e.g. IEC 61215 / IEC 61730 for modules, IEC 62446 for commissioning, unit
+  and plant certificates under VDE-AR-N 4110 / 4120 for grid connection). This fits the
+  "Evidence" box of the workshop building blocks and lets the demo show all four request types:
+  - **RfI:** which EPC contractors or module makers have capacity and references.
+  - **RfS:** the specification (size in MWp/MWac, layout, component classes, grid connection,
+    required performance ratio).
+  - **RfP:** full EPC or O&M proposals with concept, schedule, guarantees and price.
+  - **RfQ:** price quotes for fully specified components (e.g. modules in EUR/Wp).
+- **Decided by:** Team.
+- **Consequence:** Demo data, templates and Claude prompts are written for this scenario first
+  (e.g. "20 MWp ground-mounted PV in Bavaria, 20 kV grid connection"). Claude features to show:
+  draft an RfS from a short project description, compare incoming offers, and check required
+  certificates for gaps. Demo data is fictional; no real company data. Other domains are
+  possible later but not built for the demo.
+
 ## Technical
 
 _None yet._
