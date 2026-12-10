@@ -13,7 +13,7 @@ export default function VendorTerms() {
     <div className="flex min-h-screen items-center justify-center bg-[#F4F5F8] p-6 text-sm text-[#101A2E]">
       <div className="flex w-full max-w-[460px] flex-col gap-5 rounded-2xl border border-[#DDE1E8] bg-white p-8">
         <div>
-          <h1 className="text-2xl font-bold">Tender A2: IT support framework</h1>
+          <h1 className="text-2xl font-bold">Tender A2: Solarpark Hofwiesen: O&amp;M services 2027-2037</h1>
           <p className="mt-1.5 text-[#566074]">Before you see the documents, please confirm both points.</p>
         </div>
         <label className="flex min-h-11 items-start gap-3">

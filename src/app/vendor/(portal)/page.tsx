@@ -16,7 +16,7 @@ export default function VendorHome() {
       >
         <div className="flex-1">
           <div className="text-xs font-bold tracking-wide text-[#0B5A53]">NEW INVITATION</div>
-          <div className="text-lg font-bold">Tender A2: IT support framework</div>
+          <div className="text-lg font-bold">Tender A2: Solarpark Hofwiesen: O&amp;M services 2027-2037</div>
           <div className="text-[#566074]">Invited by Company ABC. Please respond by 15 Dec 2026.</div>
         </div>
         <PrimaryButton role="vendor" href={ROUTES.vendorTerms}>

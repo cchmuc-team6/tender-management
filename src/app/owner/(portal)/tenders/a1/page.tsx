@@ -15,7 +15,7 @@ export default function OwnerTender() {
       <div className="flex flex-col gap-2">
         <Breadcrumb href={ROUTES.ownerHome} label="Tenders" current="Tender A1" />
         <div className="flex flex-wrap items-center justify-between gap-3">
-          <h1 className="text-2xl font-bold">Tender A1: Facility management services 2027</h1>
+          <h1 className="text-2xl font-bold">Tender A1: Solarpark Hofwiesen 20 MWp: EPC contract</h1>
           <div className="flex flex-wrap gap-2">
             <SecondaryButton role="owner" href={ROUTES.ownerSetup}>
               Edit tender and stages
@@ -75,8 +75,9 @@ export default function OwnerTender() {
           <Card>
             <H2>Projektbeschreibung</H2>
             <p className="mt-2">
-              Provision of facility management services for the three sites of Company ABC from 2027. Scope covers
-              cleaning, technical maintenance and security.
+              Turnkey construction of the ground-mounted PV plant Solarpark Hofwiesen (20 MWp / 16 MWac) in Bavaria
+              for Company ABC, commissioning by Q4 2027. Scope covers design, modules, inverters, mounting structure,
+              20 kV grid connection and commissioning tests (IEC 62446).
             </p>
             <Muted className="mt-2">Version 3, published 02 Nov 2026, visible to all invited vendors.</Muted>
             <div className="mt-3 flex gap-4 font-semibold text-[#1F3A93]">
@@ -94,8 +95,8 @@ export default function OwnerTender() {
               <Pill pill={{ label: "To be clarified", kind: "warn" }} />
             </div>
             <p className="mt-2">
-              No funding programme is linked yet. Clarify whether this tender is co-funded and which conditions
-              vendors must meet.
+              Not decided yet: bid in the EEG solar auction of the Bundesnetzagentur or sell the power via a PPA.
+              This sets the commissioning deadline and the conditions vendors must meet.
             </p>
             <div className="mt-3">
               <SecondaryButton role="owner">Link funding programme</SecondaryButton>
