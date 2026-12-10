@@ -37,7 +37,8 @@ Read `docs/tender-building-blocks.md` first: it is the starting context for *wha
 
 ## Repository layout
 
-- `docs/`: domain context (`tender-building-blocks.md`) and how the skeleton works (`skeleton.md`).
+- `docs/`: domain context (`tender-building-blocks.md`), how the skeleton works (`skeleton.md`) and the
+  data model (`data-model.md`, interactive diagram `data-model.html`).
 - `images/`: images from the presentations (`intro/` for the kickoff).
 - `src/lib/`: shared building blocks from the skeleton: `claude.ts` (Claude calls with error handling),
   `call-log.ts` (request log in `protokoll/`), `db.ts` (SQLite), `errors.ts`, `texts.ts` (all user-facing texts).
