@@ -1,8 +1,9 @@
-# Tender Management
+# Tender in the Pocket
 
 > Simple, fast tender management for all players.
 
-Built by Team 6 at the Claude Impact Lab Munich (10 December 2026).
+A tender management tool, built by Team 6 at the Claude Impact Lab Munich (10 December 2026).
+Two-minute pitch and demo script: [docs/pitch.md](docs/pitch.md).
 
 ## Problem
 

@@ -75,6 +75,16 @@ Each entry: what was decided, who decided it (team, organizer rule or assumption
 - **Consequence:** The problem sentence and the data table are ready for the demo; the team only
   adds its names. The data table must be updated when the prototype starts saving data.
 
+### D6: Product name and pitch
+
+- **Decision:** The product is called **Tender in the Pocket**. The pitch addresses tender owners,
+  vendors, consultants and management separately; the two-minute demo script follows the
+  organizers' structure (problem, product running, built with Claude, what comes next).
+  Script in `docs/pitch.md`.
+- **Decided by:** Team (name); pitch text drafted by Claude (assumption, to be confirmed).
+- **Consequence:** README, pitch and demo use the new name. The app UI still shows "TenderPortal"
+  until it is renamed.
+
 ## Technical
 
 ### T1: Stack
