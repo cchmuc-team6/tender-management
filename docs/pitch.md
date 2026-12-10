@@ -56,7 +56,7 @@ Every call is logged with its cost, and the data stays fictional and on our serv
 offers line by line, and checks every certificate automatically. Tender in the Pocket: your whole
 tender, in your pocket."
 
-## Short versions
+## Short versions 1
 
 - **Tender owners:** "Award faster, and with reasons that hold up."
 - **Vendors:** "Never miss a document or a deadline again."
