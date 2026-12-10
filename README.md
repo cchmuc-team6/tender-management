@@ -3,7 +3,6 @@
 > Simple, fast tender management for all players.
 
 A tender management tool, built by Team 6 at the Claude Impact Lab Munich (10 December 2026).
-Two-minute pitch and demo script: [docs/pitch.md](docs/pitch.md).
 
 ## Problem
 

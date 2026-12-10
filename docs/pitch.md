@@ -1,3 +1,6 @@
+> **Deprecated.** This script describes the earlier click-through prototype; several of its pages no longer
+> exist. The demo path is the chat flow described in the README ("What it does"). Kept for history only.
+
 # Pitch: Tender in the Pocket
 
 > Simple, fast tender management for all players.

@@ -381,3 +381,10 @@ data-model entries above. References inside them to D-, T- or P-numbers mean the
   commissioning date and the answer to the deadline question was lost).
 - **Consequence:** Drafts saved before this change show both dates as open. `bin/` (Eclipse output)
   is excluded in `tsconfig.json`, otherwise a stale copy of `src` breaks the type check.
+
+### D-pitch: `docs/pitch.md` marked as deprecated
+
+- **Decision:** `docs/pitch.md` describes the earlier click-through prototype. It is marked as deprecated and no
+  longer linked from the README; the README section "What it does" describes the demo path.
+- **Decided by:** Team.
+- **Consequence:** Readers of the repo are not sent to pages that no longer exist.
