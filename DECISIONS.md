@@ -85,6 +85,17 @@ Each entry: what was decided, who decided it (team, organizer rule or assumption
 - **Consequence:** README, pitch and demo use the new name. The app UI
   was renamed as well (header, start screen, sign-in, browser title).
 
+### D7: Pitch as a page inside the app, only the evaluation runs live
+
+- **Decision:** The pitch is the route `/pitch` in the app, not a slide file: six full-screen
+  sections (title, problem, scenario, live evaluation, built with Claude, next steps), navigated
+  with the arrow keys. Only the evaluation section calls Claude live, through the same API route as
+  the evaluation screen; everything else is static.
+- **Decided by:** Team, knowing the organizer rule "no slides" for the demo; to be cleared with the
+  organizers before it is used in the jury demo.
+- **Consequence:** The live part needs `ANTHROPIC_API_KEY` on the server; without it the section
+  shows a clear message. "Open the app" leads from the pitch into the product.
+
 ## Technical
 
 ### T1: Stack

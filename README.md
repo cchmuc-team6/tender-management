@@ -102,6 +102,7 @@ Start at http://localhost:3000 and pick a role; there is no real sign-in.
 | Vendor: submission (Tender A1) | http://localhost:3000/vendor/tenders/a1 |
 | Vendor: company team | http://localhost:3000/vendor/team |
 | Claude calls and costs (request log) | http://localhost:3000/protokoll |
+| Pitch with live evaluation (arrow keys, calls Claude) | http://localhost:3000/pitch |
 
 ## Libraries
 
