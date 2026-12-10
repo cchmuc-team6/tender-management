@@ -45,6 +45,20 @@ Each entry: what was decided, who decided it (team, organizer rule or assumption
 - **Consequence:** The chat replaces "New tender" (`/owner/tenders/new`); the old setup form moved
   to `/owner/tenders/setup` ("Advanced setup"). Work goes into keeping this path stable first.
 
+### D6: The tender builds itself beside the chat
+
+- **Decision:** The chat flow takes over the presentation of the `prototype-tender-chat` branch
+  (`prototypes/tender-chat/index.html`): chat on the left, a "Tender draft" pane on the right that starts
+  with "Your tender builds itself here", fills in section by section once Claude answers, marks missing
+  facts as "open, I will ask", flashes the sections the owner's answers changed and lists the matched
+  vendors with score bars and a publish button. Only the presentation is taken over; the logic stays
+  the real one (`src/lib/tender.ts`, `/api/tenders/analyze|finalize|publish`). Left out: source tags per
+  fact, editable fields, sample documents, budget presets and the post-publish vendor status.
+- **Decided by:** Team.
+- **Consequence:** The waits (measured about 18 s for analyze and 13 s for finalize) are filled by a
+  "Claude is reading your documents" bubble with timed step labels and a seconds counter, plus skeleton
+  lines in the pane. The labels advance on a timer, not on real progress; no extra Claude call, no streaming (T5).
+
 ## Technical
 
 ### T1: Stack
