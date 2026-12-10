@@ -6,6 +6,9 @@ Built by Team 6 at the Claude Impact Lab Munich (10 December 2026).
 
 _TODO: One sentence on the problem and who it helps._
 
+First context for *what* we build: the building blocks from the workshop in
+[docs/tender-building-blocks.md](docs/tender-building-blocks.md).
+
 ## What it does
 
 _TODO: Short description of the demo flow._

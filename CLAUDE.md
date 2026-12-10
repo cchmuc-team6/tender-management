@@ -7,6 +7,9 @@ Guidance for Claude Code when working in this repository.
 Team 6 project at the Claude Impact Lab Munich (10 December 2026): a tender management tool,
 built on the day by the team. The problem statement and scope are maintained in `README.md`.
 
+Read `docs/tender-building-blocks.md` first: it is the starting context for *what* we build
+(stakeholders, roles and artifacts of the tender process from the workshop).
+
 ## Event rules (from the organizers)
 
 - Build from 9:30, repo submission by **16:45**, live demos from 17:00.
@@ -34,6 +37,7 @@ built on the day by the team. The problem statement and scope are maintained in 
 
 ## Repository layout
 
+- `docs/`: domain context (`tender-building-blocks.md`).
 - `images/`: images from the presentations (`intro/` for the kickoff).
 - Application code: to be decided by the team.
 
