@@ -6,7 +6,7 @@ export default function Home() {
   return (
     <main className="mx-auto w-full max-w-2xl space-y-6 p-4">
       <div className="flex items-center justify-between">
-        <h1 className="text-2xl font-bold">Tender Management</h1>
+        <h1 className="text-2xl font-bold">Tender in the Pocket</h1>
         <Link href="/protokoll" className="text-sm underline">
           Claude calls and costs
         </Link>

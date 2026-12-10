@@ -33,12 +33,12 @@ export function AppShell({ role, children }: { role: Role; children: ReactNode }
             <path d="M3 5h14M3 10h14M3 15h14" stroke="#3F4856" strokeWidth="2" strokeLinecap="round" />
           </svg>
         </button>
-        <Link href={home} className="flex items-center gap-2 text-[17px] font-bold">
+        <Link href={home} className="flex items-center gap-2 whitespace-nowrap text-[17px] font-bold">
           <Logo role={role} />
-          TenderPortal
+          Tender in the Pocket
         </Link>
         <div className="flex-1" />
-        <Link href={ROUTES.start} className="font-semibold" style={{ color: color.text }}>
+        <Link href={ROUTES.start} className="whitespace-nowrap font-semibold" style={{ color: color.text }}>
           Sign out
         </Link>
         <div className="flex items-center gap-2">

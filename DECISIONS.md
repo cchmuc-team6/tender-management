@@ -65,6 +65,26 @@ Each entry: what was decided, who decided it (team, organizer rule or assumption
   the workshop names. The name "Solarpark Hofwiesen", all prices (EUR/kWp), performance ratios
   and certificate gaps are invented for the demo (assumption).
 
+### D5: README problem statement and data overview
+
+- **Decision:** The README states the problem as scattered tender work (e-mail, shared drives,
+  spreadsheets) for tender owners and vendors, describes the demo flow with the PV scenario, and
+  lists in one table where each kind of data is processed and stored.
+- **Decided by:** Assumption (drafted by Claude from the workshop context and the code); to be
+  confirmed by the team.
+- **Consequence:** The problem sentence and the data table are ready for the demo; the team only
+  adds its names. The data table must be updated when the prototype starts saving data.
+
+### D6: Product name and pitch
+
+- **Decision:** The product is called **Tender in the Pocket**. The pitch addresses tender owners,
+  vendors, consultants and management separately; the two-minute demo script follows the
+  organizers' structure (problem, product running, built with Claude, what comes next).
+  Script in `docs/pitch.md`.
+- **Decided by:** Team (name); pitch text drafted by Claude (assumption, to be confirmed).
+- **Consequence:** README, pitch and demo use the new name. The app UI
+  was renamed as well (header, start screen, sign-in, browser title).
+
 ## Technical
 
 ### T1: Stack
