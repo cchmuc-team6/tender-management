@@ -118,7 +118,9 @@ Start at http://localhost:3000 and pick a role; there is no real sign-in.
 
 Team 6 at the Claude Impact Lab Munich, 10 December 2026.
 
-_Names to be added by the team._
+- Stefan: product owner and pitch
+
+_More names to be added by the team._
 
 ## License
 
