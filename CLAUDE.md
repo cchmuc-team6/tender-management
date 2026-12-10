@@ -43,4 +43,14 @@ Read `docs/tender-building-blocks.md` first: it is the starting context for *wha
 
 ## Stack
 
-To be decided by the team. Record the choice in `DECISIONS.md` and update this section.
+Decided by the team (see `DECISIONS.md`, T1).
+
+- **App:** Next.js with TypeScript (App Router), Node 22.
+- **Claude:** official `@anthropic-ai/sdk`, called server-side from API routes only;
+  the key stays in `.env` (`ANTHROPIC_API_KEY`), never in the browser.
+- **Database:** SQLite via Node's built-in `node:sqlite` (no extra package, no native build).
+  - One module `src/lib/db.ts`: schema as SQL string, seed data when tables are empty,
+    `resetData()` to empty all tables for the demo.
+  - File `data/app.db`, ignored by git.
+  - On Fly.io the disk is ephemeral: after a restart the data is seeded again (fine for the demo).
+- **Hosting:** Fly.io, public URL behind Basic Auth.

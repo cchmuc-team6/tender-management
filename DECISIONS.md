@@ -20,4 +20,10 @@ Each entry: what was decided, who decided it (team, organizer rule or assumption
 
 ## Technical
 
-_None yet._
+### T1: Stack
+
+- **Decision:** Next.js with TypeScript (App Router, Node 22); official `@anthropic-ai/sdk`,
+  server-side only; SQLite via built-in `node:sqlite` in `data/app.db`; Fly.io behind Basic Auth.
+- **Decided by:** Team (agreed verbally).
+- **Consequence:** No extra database package or server; data is reset on Fly restarts and
+  re-seeded, which is enough for the demo. Details in `CLAUDE.md`, section "Stack".
