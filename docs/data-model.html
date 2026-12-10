@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<title>Tender Management – Data Model v4 (ERD)</title>
+<title>Tender Management – Data Model v6.1 (ERD)</title>
 <style>
   :root {
     --bg: #f3f2f1; --card: #ffffff; --border: #c8c6c4; --text: #252423; --muted: #605e5c;
@@ -17,7 +17,7 @@
   .legend span { display: inline-flex; align-items: center; gap: 6px; }
   .legend i { width: 14px; height: 4px; border-radius: 2px; display: inline-block; }
   .hint { font-size: 12px; color: var(--muted); margin-left: auto; }
-  #canvas { position: relative; width: 1520px; height: 1000px; margin: 0; }
+  #canvas { position: relative; width: 1820px; height: 1000px; margin: 0; }
   svg { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; }
   svg path { fill: none; stroke: var(--line); stroke-width: 1.4; }
   svg path.hl { stroke: var(--hl); stroke-width: 2.4; }
@@ -44,7 +44,7 @@
 </head>
 <body>
 <header>
-  <h1>Tender Management – Data Model v4 · SQLite</h1>
+  <h1>Tender Management – Data Model v6.1 · SQLite</h1>
   <div class="legend">
     <span><i style="background:var(--actors)"></i>Actors &amp; roles</span>
     <span><i style="background:var(--core)"></i>RFx core</span>
@@ -60,51 +60,78 @@
 
 <script>
 const T = {
-  Organization: { g: "actors", x: 30, y: 30, cols: [["org_id","int","pk"],["name","text"],["org_type","enum: CLIENT | VENDOR | CONSULTANCY"],["created_at","datetime"]] },
-  User: { g: "actors", x: 30, y: 210, cols: [["user_id","int","pk"],["org_id","int","fk"],["name","text"],["email","text"],["password_hash","text"],["is_active","bool"],["created_by_user_id","int","fk"],["last_login_at","datetime"],["failed_login_count","int"],["locked_until","datetime"]] },
-  Role: { g: "actors", x: 30, y: 590, cols: [["role_id","int","pk"],["name","enum: CLIENT | TENDER_OWNER | VENDOR"],["description","text"]] },
+  Organization: { g: "actors", c: 0, cols: [["org_id","int","pk"],["name","text"],["org_type","enum: CLIENT | VENDOR | CONSULTANCY"],["created_by_user_id","int","fk"],["created_at","datetime"]] },
+  User: { g: "actors", c: 0, cols: [["user_id","int","pk"],["org_id","int","fk"],["role","enum: TENDER_OWNER | CLIENT | VENDOR"],["name","text"],["email","text"],["password_hash","text"],["is_active","bool"],["created_by_user_id","int","fk"],["last_login_at","datetime"],["failed_login_count","int"],["locked_until","datetime"]] },
+  PasswordSetup: { g: "access", c: 0, cols: [["setup_id","int","pk"],["user_id","int","fk"],["token_hash","text"],["expires_at","datetime"],["used_at","datetime"]] },
 
-  Invitation: { g: "access", x: 330, y: 30, cols: [["invitation_id","int","pk"],["rfx_id","text","fk"],["org_id","int","fk"],["role_id","int","fk"],["invited_by_user_id","int","fk"],["email","text"],["token_hash","text"],["expires_at","datetime"],["status","enum: OPEN | ACCEPTED | EXPIRED | REVOKED"],["accepted_at","datetime"]] },
-  RFxMember: { g: "actors", x: 330, y: 370, cols: [["member_id","int","pk"],["rfx_id","text","fk"],["user_id","int","fk"],["role_id","int","fk"],["added_at","datetime"]] },
-  FieldConfig: { g: "meta", x: 330, y: 600, cols: [["field_config_id","int","pk"],["field_name","text"],["label","text"],["field_group","enum: GENERAL | RFI | RFS | RFP | RFQ"],["visible_in_phases","text"],["required_in_phases","text"],["sort_order","int"]] },
+  VendorParticipation: { g: "access", c: 1, cols: [["participation_id","int","pk"],["rfx_id","text","fk"],["vendor_org_id","int","fk"],["status","enum: INVITED | CONFIRMED | DECLINED"],["responded_by_user_id","int","fk"],["responded_at","datetime"]] },
+  ParticipationConsent: { g: "access", c: 1, cols: [["consent_id","int","pk"],["participation_id","int","fk"],["user_id","int","fk"],["consent_type","enum: NDA | NO_CONFLICT_OF_INTEREST"],["document_version","text"],["accepted_at","datetime"]] },
+  FieldConfig: { g: "meta", c: 1, cols: [["field_config_id","int","pk"],["field_name","text"],["label","text"],["field_group","text"],["storage","enum: COLUMN | JSON"],["field_type","enum: TEXT | NUMBER | DATE | BOOL | CHOICE"],["unit","text"],["options","text"],["visible_in_stages","text"],["required_in_stages","text"],["sort_order","int"]] },
 
-  RFx: { g: "core", x: 630, y: 30, cols: [
-    ["#General"],
-    ["rfx_id","text","pk"],["title","text"],["status","enum"],["current_phase","enum: RFI | RFS | RFP | RFQ"],["project_description","text"],["ai_filled_at","datetime"],["created_at","datetime"],
-    ["#RFI · Information"],
-    ["scope_summary","text"],["market_questions","text"],["rfi_deadline","date"],
-    ["#RFS · Specification"],
-    ["technical_specification","text"],["required_evidence","text"],["rfs_deadline","date"],
-    ["#RFP · Proposal"],
-    ["evaluation_method","text"],["contract_term","text"],["delivery_date","date"],["rfp_deadline","date"],
-    ["#RFQ · Quotation"],
-    ["quantity","decimal"],["pricing_model","enum"],["budget","decimal"],["currency","text"],["payment_terms","text"],["rfq_deadline","date"] ] },
+  RFx: { g: "core", c: 2, cols: [
+    ["#General"],["rfx_id","text","pk"],["title","text"],["client_org_id","int","fk"],["owner_user_id","int","fk"],["status","enum"],["current_stage_id","int","fk"],["project_description","text"],["location","text"],["work_package","enum: EPC | MODULES | INVERTERS | MOUNTING | GRID | STORAGE | O_AND_M"],["currency","text"],["language","text"],["ai_filled_at","datetime"],["created_at","datetime"],
+    ["#RFI · Information"],["scope_summary","text"],["min_references","text"],["shortlist_size","int"],
+    ["#RFS · Specification"],["technical_specification","text"],
+    ["#RFP · Proposal"],["contract_type","enum: EPC_LUMP_SUM | O_AND_M | FRAMEWORK"],["contract_term","text"],["planned_start","date"],["commissioning_date","date"],["required_guarantees","text"],["min_warranty_years","int"],["penalty_rules","text"],["evaluation_method","text"],
+    ["#RFQ · Quotation"],["quantity","decimal"],["unit","text"],["pricing_model","enum"],["budget","decimal"],["payment_terms","text"],["delivery_terms","text"],["price_validity_days","int"],
+    ["#Domain fields (JSON)"],["spec_json","json"],
+    ["#Required attachments"],["requires_approvals","bool"],["requires_certificates","bool"],["requires_supporting_docs","bool"],
+    ["#Rules"],["sealed_until_deadline","bool"],["lock_at_deadline","bool"],["require_nda","bool"],["allow_joint_bids","bool"],
+    ["#Funding"],["funding_status","enum: TO_CLARIFY | NOT_REQUIRED | APPROVED"],["funding_programme","text"],
+    ["#Award"],["awarded_org_id","int","fk"],["award_reason","text"],["standstill_days","int"],["awarded_at","datetime"] ] },
 
-  Requirement: { g: "core", x: 930, y: 30, cols: [["requirement_id","int","pk"],["rfx_id","text","fk"],["phase","enum: RFI | RFS | RFP | RFQ"],["category","text"],["text","text"],["acceptance_criterion","text"],["priority","enum: MUST | SHOULD"],["weight","decimal"],["source","enum: AI | MANUAL"]] },
-  VendorResponse: { g: "vendor", x: 930, y: 330, cols: [["response_id","int","pk"],["rfx_id","text","fk"],["vendor_org_id","int","fk"],["submitted_by_user_id","int","fk"],["phase","enum: RFI | RFS | RFP | RFQ"],["status","enum: DRAFT | SUBMITTED | EVALUATED"],["submitted_at","datetime"],["offer_summary","text"],["total_price","decimal"],["delivery_time","text"],["ai_total_score","decimal"],["ai_evaluated_at","datetime"],["approved_by_user_id","int","fk"]] },
+  RFxStage: { g: "core", c: 3, cols: [["stage_id","int","pk"],["rfx_id","text","fk"],["stage_type","enum: RFI | RFS | RFP | RFQ | CUSTOM"],["custom_name","text"],["sequence","int"],["enabled","bool"],["deadline","datetime"],["status","enum: DRAFT | OPEN | CLOSED"]] },
+  EvaluationCriterion: { g: "core", c: 3, cols: [["criterion_id","int","pk"],["rfx_id","text","fk"],["stage_id","int","fk"],["name","text"],["weight","decimal"],["sort_order","int"]] },
+  StageQuestion: { g: "core", c: 3, cols: [["question_id","int","pk"],["rfx_id","text","fk"],["stage_id","int","fk"],["criterion_id","int","fk"],["question_text","text"],["answer_type","enum: TEXT | NUMBER | PRICE | DATE | YES_NO | DOCUMENT"],["acceptance_criterion","text"],["priority","enum: MUST | SHOULD"],["source","enum: AI | MANUAL"],["sort_order","int"]] },
 
-  AIAssessment: { g: "ai", x: 1230, y: 30, cols: [["assessment_id","int","pk"],["response_id","int","fk"],["requirement_id","int","fk"],["document_id","int","fk"],["result","enum: MET | PARTIAL | NOT_MET | UNCLEAR"],["score","decimal"],["rationale","text"],["evidence_quote","text"],["ai_model","text"],["created_at","datetime"]] },
-  VendorDocument: { g: "vendor", x: 1230, y: 360, cols: [["document_id","int","pk"],["response_id","int","fk"],["doc_type","enum: OFFER | CERTIFICATE | APPROVAL | SUPPORTING_DOC"],["file_name","text"],["file_path","text"],["extracted_text","text"],["uploaded_at","datetime"]] },
+  VendorResponse: { g: "vendor", c: 4, cols: [["response_id","int","pk"],["rfx_id","text","fk"],["stage_id","int","fk"],["vendor_org_id","int","fk"],["submitted_by_user_id","int","fk"],["status","enum: DRAFT | SUBMITTED | EVALUATED"],["submitted_at","datetime"],["ai_total_score","decimal"],["ai_evaluated_at","datetime"]] },
+  Answer: { g: "vendor", c: 4, cols: [["answer_id","int","pk"],["response_id","int","fk"],["question_id","int","fk"],["answer_text","text"],["answer_number","decimal"],["answer_date","date"],["document_id","int","fk"],["answered_at","datetime"]] },
+  ResponseAttachment: { g: "vendor", c: 4, cols: [["attachment_id","int","pk"],["response_id","int","fk"],["document_id","int","fk"],["attached_at","datetime"]] },
+
+  VendorDocument: { g: "vendor", c: 5, cols: [["document_id","int","pk"],["org_id","int","fk"],["doc_type","enum: OFFER | CERTIFICATE | APPROVAL | SUPPORTING_DOC"],["title","text"],["file_name","text"],["file_path","text"],["extracted_text","text"],["valid_until","date"],["uploaded_by_user_id","int","fk"],["uploaded_at","datetime"]] },
+  AIAssessment: { g: "ai", c: 5, cols: [["assessment_id","int","pk"],["answer_id","int","fk"],["result","enum: MET | PARTIAL | NOT_MET | UNCLEAR"],["rationale","text"],["evidence_quote","text"],["ai_model","text"],["created_at","datetime"]] },
+  CriterionScore: { g: "ai", c: 5, cols: [["score_id","int","pk"],["response_id","int","fk"],["criterion_id","int","fk"],["ai_score","decimal"],["ai_rationale","text"],["final_score","decimal"],["scored_by_user_id","int","fk"],["scored_at","datetime"]] },
+};
+
+const NOTES = {
+  User: "Three roles: TENDER_OWNER sees RFx he owns; CLIENT sees RFx of his organization (read only); VENDOR sees RFx his organization takes part in, own responses only. *_by_user_id fields point to User (not drawn).",
+  PasswordSetup: "Tender Owner creates the vendor organization and user; the link lets the vendor set the password. Token stored hashed.",
+  ParticipationConsent: "NDA and no-conflict confirmation per user: who, when, which version. Write-once.",
+  RFx: "One record per tender ID: the form the Tender Owner opens from the view. General fields are columns; domain fields (solar park) live in spec_json, e.g. capacity_mwp, grid_capacity_mwac, site_area_ha, layout, module_class, inverter_type, grid_voltage_kv, storage_mwh, required_pr_pct, max_degradation_pct, target_price_eur_wp, norms IEC 61215/61730, IEC 62446, VDE-AR-N 4110/4120.",
+  FieldConfig: "Describes every form field: where it is stored (column or spec_json), type, unit, choices, and in which stages it is shown and required.",
+  StageQuestion: "Questions to vendors per stage. Claude drafts them from the project description; the Tender Owner edits. acceptance_criterion is what Claude checks the answer against.",
+  Answer: "One answer per vendor and question.",
+  AIAssessment: "Claude checks each answer against the acceptance criterion: result, rationale, quote.",
+  CriterionScore: "Claude proposes ai_score per criterion; the Tender Owner sets final_score.",
 };
 
 const R = [
   ["Organization","org_id","User","org_id","*"],
-  ["Organization","org_id","Invitation","org_id","*"],
+  ["Organization","org_id","RFx","client_org_id","*"],
+  ["Organization","org_id","VendorParticipation","vendor_org_id","*"],
   ["Organization","org_id","VendorResponse","vendor_org_id","*"],
-  ["User","user_id","Invitation","invited_by_user_id","*"],
-  ["Role","role_id","Invitation","role_id","*"],
-  ["RFx","rfx_id","Invitation","rfx_id","*"],
-  ["User","user_id","RFxMember","user_id","*"],
-  ["Role","role_id","RFxMember","role_id","*"],
-  ["RFx","rfx_id","RFxMember","rfx_id","*"],
-  ["User","user_id","VendorResponse","submitted_by_user_id","*"],
-  ["User","user_id","VendorResponse","approved_by_user_id","*"],
-  ["RFx","rfx_id","Requirement","rfx_id","*"],
+  ["Organization","org_id","VendorDocument","org_id","*"],
+  ["User","user_id","PasswordSetup","user_id","*"],
+  ["User","user_id","RFx","owner_user_id","*"],
+  ["User","user_id","ParticipationConsent","user_id","*"],
+  ["RFx","rfx_id","VendorParticipation","rfx_id","*"],
+  ["VendorParticipation","participation_id","ParticipationConsent","participation_id","*"],
+  ["RFx","rfx_id","RFxStage","rfx_id","*"],
+  ["RFx","rfx_id","EvaluationCriterion","rfx_id","*"],
+  ["RFx","rfx_id","StageQuestion","rfx_id","*"],
   ["RFx","rfx_id","VendorResponse","rfx_id","*"],
-  ["VendorResponse","response_id","VendorDocument","response_id","*"],
-  ["VendorResponse","response_id","AIAssessment","response_id","*"],
-  ["Requirement","requirement_id","AIAssessment","requirement_id","*"],
-  ["VendorDocument","document_id","AIAssessment","document_id","*"],
+  ["RFxStage","stage_id","EvaluationCriterion","stage_id","*"],
+  ["RFxStage","stage_id","StageQuestion","stage_id","*"],
+  ["RFxStage","stage_id","VendorResponse","stage_id","*"],
+  ["EvaluationCriterion","criterion_id","StageQuestion","criterion_id","*"],
+  ["EvaluationCriterion","criterion_id","CriterionScore","criterion_id","*"],
+  ["VendorResponse","response_id","Answer","response_id","*"],
+  ["StageQuestion","question_id","Answer","question_id","*"],
+  ["VendorDocument","document_id","Answer","document_id","*"],
+  ["VendorResponse","response_id","ResponseAttachment","response_id","*"],
+  ["VendorDocument","document_id","ResponseAttachment","document_id","*"],
+  ["VendorResponse","response_id","CriterionScore","response_id","*"],
+  ["Answer","answer_id","AIAssessment","answer_id","*"],
 ];
 
 const canvas = document.getElementById("canvas"), svg = document.getElementById("lines");
@@ -120,8 +147,19 @@ for (const [name, t] of Object.entries(T)) {
   canvas.appendChild(el);
   t.el = el;
 }
-for (const t of Object.values(T)) { t.el.style.left = t.x + "px"; t.el.style.top = t.y + "px"; }
-canvas.style.height = Math.max(...Object.values(T).map(t => t.el.offsetTop + t.el.offsetHeight)) + 40 + "px";
+const colY = [30, 30, 30, 30, 30, 30];
+for (const [name, t] of Object.entries(T)) {
+  const x = 30 + t.c * 300;
+  t.el.style.left = x + "px"; t.el.style.top = colY[t.c] + "px";
+  colY[t.c] += t.el.offsetHeight + 10;
+  if (NOTES[name]) {
+    const n = document.createElement("div"); n.className = "note";
+    n.style.left = x + "px"; n.style.top = colY[t.c] + "px"; n.textContent = NOTES[name]; canvas.appendChild(n);
+    colY[t.c] += n.offsetHeight;
+  }
+  colY[t.c] += 28;
+}
+canvas.style.height = Math.max(...colY) + 20 + "px";
 
 function anchor(tn, col) {
   const t = T[tn], el = t.el, i = t.cols.findIndex(c => c[0] === col);
@@ -152,11 +190,6 @@ function draw() {
   }
   for (const [n, t] of Object.entries(T)) t.el.classList.toggle("hl", hover === n);
 }
-for (const [tn, txt] of [["Invitation","Tender Owner invites a vendor to an RFx. The link carries a one-time token (stored hashed only); the vendor sets the password."],["User","password_hash: salted hash (scrypt from node:crypto, no extra package). created_by_user_id: self-reference, not drawn."],["RFxMember","Who has which role in which tender: one user can be Tender Owner in one RFx and Client in another."],["FieldConfig","No relationship: drives which RFx fields the portal form shows and requires per phase (like Dynamics form rules)."],["RFx","One record per tender ID (e.g. RFX-2026-001). Holds all fields of all phases, grouped in display folders. AI fills it from the project description."]]) {
-  const el = T[tn].el, n = document.createElement("div"); n.className = "note";
-  n.style.left = el.offsetLeft + "px"; n.style.top = el.offsetTop + el.offsetHeight + 8 + "px"; n.textContent = txt; canvas.appendChild(n);
-}
-canvas.style.height = Math.max(...Object.values(T).map(t => t.el.offsetTop + t.el.offsetHeight)) + 90 + "px";
 draw();
 
 // drag & hover

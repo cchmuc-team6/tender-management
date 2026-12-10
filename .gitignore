@@ -1,32 +1,68 @@
-# Secrets
-.env
-.env.*
+# dependencies
+/node_modules
+/.pnp
+.pnp.*
+.yarn/*
+!.yarn/patches
+!.yarn/plugins
+!.yarn/releases
+!.yarn/versions
+
+# testing
+/coverage
+
+# next.js
+/.next/
+/out/
+
+# production
+/build
+
+# misc
+.DS_Store
+*.pem
+
+# debug
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+.pnpm-debug.log*
+
+# env files: secrets stay local, only the example is committed
+.env*
 !.env.example
 
-# Dependencies and build output
-node_modules/
-.next/
-out/
-dist/
-build/
+# vercel
+.vercel
+
+# typescript
 *.tsbuildinfo
 next-env.d.ts
 
-# Local data and logs
-data/
+# Request/response log of the Claude API (local only, may contain personal data)
+/protokoll/
+
+# Browser profiles of Playwright/Chrome MCP sessions (cookies, saved logins). Never commit.
+/chrome-mcp-profile*/
+/.playwright-mcp/
+/playwright-report/
+/test-results/
+
+# IDE metadata
+/.project
+/.classpath
+/.settings/
+/bin/
+/.idea/
+/.vscode/
+
+# SQLite file of the optional database block (src/lib/db.ts), may contain personal data
+/data/
+
+# Emergency demo video (local only)
+/demo-video/
+*.webm
+
+# Local database files and logs
 *.db
 *.log
-protokoll/
-
-# Test output
-test-results/
-playwright-report/
-
-# Editors and OS
-.project
-.classpath
-.settings/
-bin/
-.idea/
-.vscode/
-.DS_Store
