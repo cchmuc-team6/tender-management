@@ -34,6 +34,8 @@ Read `docs/tender-building-blocks.md` first: it is the starting context for *wha
 - Record every decision in `DECISIONS.md`: what was decided, who decided it
   (team, organizer rule or assumption) and its consequence. Write entries while building.
 - Keep `README.md` current: problem, how Claude is used, setup, libraries.
+- Commit with the team member's own name and GitHub noreply email as author (ask if unknown),
+  so contributions are attributed to them on GitHub and not to a generic Claude account.
 
 ## Repository layout
 
