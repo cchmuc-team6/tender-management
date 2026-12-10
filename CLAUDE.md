@@ -39,7 +39,9 @@ Read `docs/tender-building-blocks.md` first: it is the starting context for *wha
 
 - `docs/`: domain context (`tender-building-blocks.md`).
 - `images/`: images from the presentations (`intro/` for the kickoff).
-- Application code: to be decided by the team.
+- `src/app/`: Next.js pages (chat at `/`, published tenders at `/tenders`) and API routes (`api/analyze`, `api/finalize`, `api/publish`, `api/reset`).
+- `src/lib/`: `claude.ts` (all Claude calls and prompts), `db.ts` (SQLite schema, seed vendors), `errors.ts`.
+- `src/proxy.ts`: Basic Auth.
 
 ## Stack
 

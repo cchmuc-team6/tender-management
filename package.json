@@ -1,0 +1,42 @@
+{
+  "name": "tender-management",
+  "version": "1.0.0",
+  "description": "Simple, fast tender management for all players.",
+  "directories": {
+    "doc": "docs"
+  },
+  "scripts": {
+    "dev": "next dev",
+    "build": "next build",
+    "start": "next start",
+    "typecheck": "tsc --noEmit"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/cchmuc-team6/tender-management.git"
+  },
+  "author": "",
+  "license": "MIT",
+  "bugs": {
+    "url": "https://github.com/cchmuc-team6/tender-management/issues"
+  },
+  "homepage": "https://github.com/cchmuc-team6/tender-management#readme",
+  "dependencies": {
+    "@anthropic-ai/sdk": "^1.19.0",
+    "mammoth": "^1.13.1",
+    "next": "^16.5.1",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1",
+    "zod": "^4.6.7"
+  },
+  "devDependencies": {
+    "@types/node": "^26.6.12",
+    "@types/react": "^19.3.3",
+    "@types/react-dom": "^19.3.0",
+    "typescript": "^7.0.2"
+  },
+  "private": true,
+  "engines": {
+    "node": ">=22.5"
+  }
+}
