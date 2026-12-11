@@ -101,6 +101,20 @@ Team 6 at the Claude Impact Lab Munich, 10 December 2026.
 - Jaime: quality manager and process owner
 - Micha: domain expert
 - Ugi: product manager
+- Fred ([@hauschel](https://github.com/hauschel)): coordinator – turned the team's ideas into a build plan at the start,
+  then kept the team building and deploying in short iterations; set up the app skeleton and hosting with Claude
+
+Most commits were written with Claude Code, so GitHub's contributor list shows "claude"
+instead of the people who wrote them.
+
+## How we planned
+
+At the start we mapped the tender process on cards: the tender owner and the consultancy on top, the tender
+portal with its workflow in the middle, the vendors below with the documents they submit (approvals, certificates,
+supporting documents), and the request types RfI, RfP, RfS and RfQ on the left. From this board we built and
+deployed in short iterations.
+
+![Planning board from the morning of the hackathon](docs/planning-board.jpg)
 
 ## License
 
