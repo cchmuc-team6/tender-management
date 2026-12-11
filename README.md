@@ -101,6 +101,10 @@ Team 6 at the Claude Impact Lab Munich, 10 December 2026.
 - Jaime: quality manager and process owner
 - Micha: domain expert
 - Ugi: product manager
+- Fred ([@hauschel](https://github.com/hauschel)): developer, app skeleton and hosting
+
+Most commits were written with Claude Code, so GitHub's contributor list shows "claude"
+instead of the people who wrote them.
 
 ## License
 
