@@ -107,6 +107,15 @@ Team 6 at the Claude Impact Lab Munich, 10 December 2026.
 Most commits were written with Claude Code, so GitHub's contributor list shows "claude"
 instead of the people who wrote them.
 
+## How we planned
+
+At the start we mapped the tender process on cards: the tender owner and the consultancy on top, the tender
+portal with its workflow in the middle, the vendors below with the documents they submit (approvals, certificates,
+supporting documents), and the request types RfI, RfP, RfS and RfQ on the left. From this board we built and
+deployed in short iterations.
+
+![Planning board from the morning of the hackathon](docs/planning-board.jpg)
+
 ## License
 
 MIT, see [LICENSE](LICENSE).
