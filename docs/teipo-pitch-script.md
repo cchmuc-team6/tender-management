@@ -70,7 +70,7 @@ as hashes, and the app is hosted in Frankfurt behind a login."
 ## Slide 8 – Team and what comes next (about 30 s)
 
 "We are Team 6: Stefan, product owner and pitch; Jaime, quality and process; Micha, our domain
-expert; Ugi, product manager; and Fred, who coordinated and built the skeleton and hosting.
+expert; Uygar, product manager; and Fred, who coordinated and built the skeleton and hosting.
 
 Next, we want TeiPo to compare offers across all stages, watch certificate expiry dates in every
 vendor's library, reuse a vendor's documents across tenders, and run a pilot with a real project

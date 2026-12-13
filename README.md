@@ -100,7 +100,7 @@ Team 6 at the Claude Impact Lab Munich, 10 December 2026.
 - Stefan: product owner and pitch
 - Jaime: quality manager and process owner
 - Micha: domain expert
-- Ugi: product manager
+- Uygar: product manager
 - Fred ([@hauschel](https://github.com/hauschel)): coordinator – turned the team's ideas into a build plan at the start,
   then kept the team building and deploying in short iterations; set up the app skeleton and hosting with Claude
 
