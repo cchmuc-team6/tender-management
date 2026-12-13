@@ -2,7 +2,7 @@
 
 > Simple, fast tender management for all players.
 
-A tender management tool, built by Team 6 at the Claude Impact Lab Munich (10 December 2026).
+A tender management tool, built by the TeiPo DevTeam at the Claude Impact Lab Munich (10 December 2026).
 
 ## Problem
 
@@ -95,7 +95,7 @@ Node's built-in `node:sqlite` and `node:crypto` (scrypt). Playwright for the dem
 
 ## Team
 
-Team 6 at the Claude Impact Lab Munich, 10 December 2026.
+TeiPo DevTeam at the Claude Impact Lab Munich, 10 December 2026.
 
 - Stefan: product owner and pitch
 - Jaime: quality manager and process owner
