@@ -215,6 +215,9 @@ Numbering note: D3, D4 and T2 to T4 are already used on other team branches
 - **Consequence:** Not used in the jury demo (organizer rule "no slides"). The "Next" list on the
   last slide is a proposal for the team to confirm. Screenshots show the demo data without a TeiPo
   check, because no API key was available when they were taken.
+- **Update:** `docs/teipo-pitch-script.md` is the spoken script for this deck (about 3 to 4 minutes,
+  one section per slide). It replaces `docs/pitch.md` for this audience; `docs/pitch.md` stays
+  deprecated.
 
 ## Technical
 
