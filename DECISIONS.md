@@ -209,8 +209,8 @@ Numbering note: D3, D4 and T2 to T4 are already used on other team branches
 
 - **Decision:** An 8-slide deck `docs/teipo-pitch-deck.pdf` presents TeiPo to people outside the
   jury: problem, how TeiPo works, screenshots of the chat, the solar park tender and the evaluation,
-  data and privacy, team and next steps. In the deck TeiPo is the AI; it does not name Claude
-  (except the event name "Claude Impact Lab Munich").
+  data and privacy, team and next steps. In the deck TeiPo is the AI; it does not name Claude.
+  The title slide no longer names the team and the event (Team 6, Claude Impact Lab Munich).
 - **Decided by:** Team; text drafted by Claude.
 - **Consequence:** Not used in the jury demo (organizer rule "no slides"). The "Next" list on the
   last slide is a proposal for the team to confirm. Screenshots show the demo data without a TeiPo
