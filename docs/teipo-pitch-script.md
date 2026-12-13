@@ -8,8 +8,7 @@ in the demo are fictional.
 
 ## Slide 1 – Title (about 10 s)
 
-"This is Tender in the Pocket, or TeiPo for short: simple, fast tender management for all players.
-We built it as Team 6 at the Claude Impact Lab in Munich."
+"This is Tender in the Pocket, or TeiPo for short: simple, fast tender management for all players."
 
 ## Slide 2 – The problem (about 30 s)
 
