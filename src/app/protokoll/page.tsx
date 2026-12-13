@@ -36,7 +36,7 @@ export default function CallLogPage() {
   return (
     <main className="mx-auto w-full max-w-6xl space-y-4 p-4 text-sm">
       <div className="flex items-center justify-between">
-        <h1 className="text-2xl font-bold">TeiPo calls</h1>
+        <h1 className="text-2xl font-bold">TiPo calls</h1>
         <Link href="/" className="underline">
           Back to the app
         </Link>

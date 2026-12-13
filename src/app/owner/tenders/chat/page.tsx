@@ -13,13 +13,13 @@ export default async function ChatTender() {
     <>
       <div className="flex flex-wrap items-end justify-between gap-4">
         <div>
-          <h1 className="text-2xl font-bold">Start a new tender with TeiPo</h1>
-          <p className="text-[#566074]">Drop in your documents. TeiPo drafts the tender, asks at most 3 questions and suggests vendors.</p>
+          <h1 className="text-2xl font-bold">Start a new tender with TiPo</h1>
+          <p className="text-[#566074]">Drop in your documents. TiPo drafts the tender, asks at most 3 questions and suggests vendors.</p>
         </div>
         <div className="flex items-center gap-3">
           {isMock() && (
             <span className="rounded-full border border-[#E6CF6B] bg-[#FFF3C4] px-3 py-0.5 text-xs font-semibold">
-              Mock mode: TeiPo is not called
+              Mock mode: TiPo is not called
             </span>
           )}
           <Link href="/owner/tenders/new" className="text-[#1F3A93] underline">
@@ -29,7 +29,7 @@ export default async function ChatTender() {
       </div>
       <ChatFlow />
       <p className="max-w-[860px] text-xs text-[#566074]">
-        <strong>Where your data goes:</strong> uploaded documents are sent once to TeiPo for analysis
+        <strong>Where your data goes:</strong> uploaded documents are sent once to TiPo for analysis
         and are not stored. The drafted tender and vendor invitations are stored in a SQLite database on this server only.
       </p>
     </>

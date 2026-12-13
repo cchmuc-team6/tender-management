@@ -50,7 +50,7 @@ export default async function Evaluation({ params, searchParams }: PageProps<"/o
         <div>
           <h1 className="text-2xl font-bold">Evaluation: {stageName(stage)}</h1>
           <Muted>
-            TeiPo checks every answer against its acceptance criterion and proposes a score per criterion. You set the final score; the weighted total ranks the vendors.
+            TiPo checks every answer against its acceptance criterion and proposes a score per criterion. You set the final score; the weighted total ranks the vendors.
           </Muted>
         </div>
         <nav aria-label="Stages" className="flex flex-wrap gap-2">
@@ -73,8 +73,8 @@ export default async function Evaluation({ params, searchParams }: PageProps<"/o
         </Card>
       ) : (
         <>
-          <Card label="TeiPo's check per vendor">
-            <H2>TeiPo&apos;s check per vendor</H2>
+          <Card label="TiPo's check per vendor">
+            <H2>TiPo&apos;s check per vendor</H2>
             <div className="mt-3 grid gap-4 md:grid-cols-2 xl:grid-cols-3">
               {data.map(({ r }) => (
                 <div key={r.response_id} className="flex flex-col gap-2 rounded-xl border border-[#ECEEF2] p-4">
@@ -90,8 +90,8 @@ export default async function Evaluation({ params, searchParams }: PageProps<"/o
                       url={`/api/responses/${r.response_id}/assess`}
                       theme="owner"
                       primary={r.status !== "EVALUATED"}
-                      label={r.status === "EVALUATED" ? "Check again with TeiPo" : "Check with TeiPo"}
-                      busyLabel="TeiPo is checking…"
+                      label={r.status === "EVALUATED" ? "Check again with TiPo" : "Check with TiPo"}
+                      busyLabel="TiPo is checking…"
                     />
                   )}
                 </div>
@@ -146,7 +146,7 @@ export default async function Evaluation({ params, searchParams }: PageProps<"/o
           {crit.length > 0 && (
             <Card label="Scores" className="overflow-x-auto">
               <H2>Scores (0 to 10)</H2>
-              <Muted>TeiPo&apos;s proposal is shown in grey; enter your final score to overrule it.</Muted>
+              <Muted>TiPo&apos;s proposal is shown in grey; enter your final score to overrule it.</Muted>
               <form action={setFinalScores.bind(null, rfx.rfx_id)}>
                 <table className="mt-3 w-full min-w-[720px] text-left">
                   <thead className="text-xs uppercase tracking-wide text-[#566074]">
@@ -182,7 +182,7 @@ export default async function Evaluation({ params, searchParams }: PageProps<"/o
                                 ) : (
                                   <strong>{s?.final_score ?? "–"}</strong>
                                 )}
-                                <span className="text-xs text-[#566074]">TeiPo {s?.ai_score ?? "–"}</span>
+                                <span className="text-xs text-[#566074]">TiPo {s?.ai_score ?? "–"}</span>
                               </div>
                               {s?.ai_rationale && <div className="mt-1 text-xs text-[#566074]">{s.ai_rationale}</div>}
                             </td>

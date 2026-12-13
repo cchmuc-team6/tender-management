@@ -47,7 +47,7 @@ export default async function Library() {
       </Card>
       <Card label="Upload">
         <H2>Upload document</H2>
-        <Muted className="mb-3">PDF or text, max. 10 MB. Stored in the app&apos;s database folder on the server; sent to TeiPo only when a response you submit is checked.</Muted>
+        <Muted className="mb-3">PDF or text, max. 10 MB. Stored in the app&apos;s database folder on the server; sent to TiPo only when a response you submit is checked.</Muted>
         <ActionForm action={uploadDocument} theme="vendor" submitLabel="Upload" className="grid gap-3 md:grid-cols-2">
           <label className={labelClass}>
             Title

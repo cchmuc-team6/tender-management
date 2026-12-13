@@ -23,12 +23,12 @@ const REVEAL_MS = 450;
  */
 const WORK: Record<"analyzing" | "matching", { title: string; steps: string[]; every: number }> = {
   analyzing: {
-    title: "TeiPo is reading your documents",
+    title: "TiPo is reading your documents",
     steps: ["Reading every document", "Extracting scope and requirements", "Looking for budget, dates and location", "Spotting what is still missing", "Writing at most 3 questions"],
     every: 3500,
   },
   matching: {
-    title: "TeiPo is finishing your tender",
+    title: "TiPo is finishing your tender",
     steps: ["Merging your answers into the draft", "Checking every vendor in the pool", "Comparing skills, certifications and budget range", "Ranking the best fits"],
     every: 3200,
   },
@@ -369,7 +369,7 @@ export function ChatFlow() {
               <div className="row">
                 <textarea
                   rows={2}
-                  placeholder="Optional: anything else TeiPo should know (e.g. 'we need this before summer')"
+                  placeholder="Optional: anything else TiPo should know (e.g. 'we need this before summer')"
                   value={note}
                   onChange={(e) => setNote(e.target.value)}
                 />

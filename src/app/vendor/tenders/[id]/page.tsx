@@ -178,7 +178,7 @@ export default async function VendorTender({ params, searchParams }: PageProps<"
             )}
             {editable && resp && (
               <div className="mt-5 flex flex-col gap-2 border-t border-[#ECEEF2] pt-4">
-                <Muted>Save your draft first. After submitting, answers cannot be changed; TeiPo then checks the response for the tender owner.</Muted>
+                <Muted>Save your draft first. After submitting, answers cannot be changed; TiPo then checks the response for the tender owner.</Muted>
                 <ClaudeButton
                   url={`/api/responses/${resp.response_id}/submit`}
                   theme="vendor"

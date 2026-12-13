@@ -33,7 +33,7 @@ export default async function Tenders() {
        WHERE r.status = 'SUBMITTED' AND r.rfx_id IN (${placeholders})`,
     )
     .all(...ids) as { rfx_id: string; name: string }[];
-  for (const u of unchecked) attention.push({ text: `${u.name}: response in ${u.rfx_id} is not yet checked by TeiPo.`, href: `/owner/tenders/${u.rfx_id}/evaluation` });
+  for (const u of unchecked) attention.push({ text: `${u.name}: response in ${u.rfx_id} is not yet checked by TiPo.`, href: `/owner/tenders/${u.rfx_id}/evaluation` });
 
   const kpis = [
     { value: tenders.filter((t) => t.status === "ACTIVE").length, label: "Open tenders" },
@@ -48,7 +48,7 @@ export default async function Tenders() {
         {user.role === "TENDER_OWNER" && (
           <div className="flex flex-wrap gap-2">
             <LinkButton theme="owner" href="/owner/tenders/chat">
-              Start a new tender with TeiPo
+              Start a new tender with TiPo
             </LinkButton>
             <LinkButton theme="owner" href="/owner/tenders/new" primary={false}>
               Advanced form

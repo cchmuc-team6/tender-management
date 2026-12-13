@@ -1,14 +1,14 @@
-# Tender in the Pocket (TeiPo)
+# Tender in the Pocket (TiPo)
 
 > Simple, fast tender management for all players.
 
-A tender management tool, built by the TeiPo DevTeam at the Claude Impact Lab Munich (10 December 2026).
+A tender management tool, built by the TiPo DevTeam at the Claude Impact Lab Munich (10 December 2026).
 
 ## Problem
 
 Tenders run through e-mail, shared drives and spreadsheets: the tender owner loses track of which
 vendor answered which request (RfI, RfS, RfP, RfQ), which certificates are missing or expire, and
-why a vendor was chosen. Vendors lose time on the same paperwork in every tender. Tender in the Pocket (TeiPo) gives
+why a vendor was chosen. Vendors lose time on the same paperwork in every tender. Tender in the Pocket (TiPo) gives
 both sides one place for the whole process, and Claude does the reading and comparing.
 
 First context for *what* we build: the building blocks from the workshop in
@@ -95,7 +95,7 @@ Node's built-in `node:sqlite` and `node:crypto` (scrypt). Playwright for the dem
 
 ## Team
 
-TeiPo DevTeam at the Claude Impact Lab Munich, 10 December 2026.
+TiPo DevTeam at the Claude Impact Lab Munich, 10 December 2026.
 
 - Stefan: product owner and pitch
 - Jaime: quality manager and process owner

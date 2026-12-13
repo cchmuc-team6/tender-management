@@ -185,37 +185,40 @@ Numbering note: D3, D4 and T2 to T4 are already used on other team branches
   prototype (P7): it read the prototype's sample data and its evaluation route, which no longer exist.
   The pitch script stays in `docs/pitch.md`.
 
-### D16: Abbreviation TeiPo
+### D16: Abbreviation TiPo
 
-- **Decision:** **TeiPo** is the short form of **Tender in the Pocket**. Written as "Tender in the
-  Pocket (TeiPo)" at first mention in a document, "TeiPo" after that.
+- **Decision:** **TiPo** is the short form of **Tender in the Pocket**. Written as "Tender in the
+  Pocket (TiPo)" at first mention in a document, "TiPo" after that.
 - **Decided by:** Team.
 - **Consequence:** The README title and problem statement introduce it. The app UI keeps the full
   name; the deprecated `docs/pitch.md` is not changed.
+- **Update:** The short form was first "TeiPo" and is now "TiPo" everywhere (app, README, pitch
+  deck and script; files renamed to `docs/tipo-pitch-deck.pdf` and `docs/tipo-pitch-script.md`).
+  Spelling chosen by Claude (assumption) from the team's request "change teipo to tipo".
 
-### D17: The assistant is called TeiPo in the app
+### D17: The assistant is called TiPo in the app
 
-- **Decision:** Every visible "Claude" in the app is replaced by "TeiPo": buttons, headings, status
-  texts, error messages and the privacy notices. The privacy notices now say data is sent "to TeiPo"
+- **Decision:** Every visible "Claude" in the app is replaced by "TiPo": buttons, headings, status
+  texts, error messages and the privacy notices. The privacy notices now say data is sent "to TiPo"
   and no longer name Claude or Anthropic.
 - **Decided by:** Team (Claude advised keeping the provider in the privacy notices).
 - **Consequence:** In the app, users no longer see that their data goes to the Anthropic API. This
   conflicts with the product rule "show where data is processed and stored" in `CLAUDE.md`; the
   README sections "How Claude is used" and "Data and privacy" still name Claude and Anthropic, and the
-  demo has to say that TeiPo runs on Claude. Code identifiers (`claude.ts`, `parseClaude`,
+  demo has to say that TiPo runs on Claude. Code identifiers (`claude.ts`, `parseClaude`,
   `ClaudeButton`), `ANTHROPIC_API_KEY`, dev scripts and earlier decisions keep the name Claude.
 
 ### D18: Pitch deck for audiences outside the jury
 
-- **Decision:** An 8-slide deck `docs/teipo-pitch-deck.pdf` presents TeiPo to people outside the
-  jury: problem, how TeiPo works, screenshots of the chat, the solar park tender and the evaluation,
-  data and privacy, team and next steps. In the deck TeiPo is the AI; it does not name Claude.
+- **Decision:** An 8-slide deck `docs/tipo-pitch-deck.pdf` presents TiPo to people outside the
+  jury: problem, how TiPo works, screenshots of the chat, the solar park tender and the evaluation,
+  data and privacy, team and next steps. In the deck TiPo is the AI; it does not name Claude.
   The title slide no longer names the team and the event (Team 6, Claude Impact Lab Munich).
 - **Decided by:** Team; text drafted by Claude.
 - **Consequence:** Not used in the jury demo (organizer rule "no slides"). The "Next" list on the
-  last slide is a proposal for the team to confirm. Screenshots show the demo data without a TeiPo
+  last slide is a proposal for the team to confirm. Screenshots show the demo data without a TiPo
   check, because no API key was available when they were taken.
-- **Update:** `docs/teipo-pitch-script.md` is the spoken script for this deck (about 3 to 4 minutes,
+- **Update:** `docs/tipo-pitch-script.md` is the spoken script for this deck (about 3 to 4 minutes,
   one section per slide). It replaces `docs/pitch.md` for this audience; `docs/pitch.md` stays
   deprecated.
 
