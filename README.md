@@ -1,4 +1,4 @@
-# Tender in the Pocket
+# Tender in the Pocket (TeiPo)
 
 > Simple, fast tender management for all players.
 
@@ -8,7 +8,7 @@ A tender management tool, built by Team 6 at the Claude Impact Lab Munich (10 De
 
 Tenders run through e-mail, shared drives and spreadsheets: the tender owner loses track of which
 vendor answered which request (RfI, RfS, RfP, RfQ), which certificates are missing or expire, and
-why a vendor was chosen. Vendors lose time on the same paperwork in every tender. Tender in the Pocket gives
+why a vendor was chosen. Vendors lose time on the same paperwork in every tender. Tender in the Pocket (TeiPo) gives
 both sides one place for the whole process, and Claude does the reading and comparing.
 
 First context for *what* we build: the building blocks from the workshop in

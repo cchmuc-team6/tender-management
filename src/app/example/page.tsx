@@ -8,12 +8,12 @@ export default function Home() {
       <div className="flex items-center justify-between">
         <h1 className="text-2xl font-bold">Tender in the Pocket</h1>
         <Link href="/protokoll" className="text-sm underline">
-          Claude calls and costs
+          TeiPo calls and costs
         </Link>
       </div>
       <Example />
       <p className="text-xs opacity-60">
-        Your input is sent to Anthropic&apos;s Claude API for processing and logged on this server (see /protokoll).
+        Your input is sent to TeiPo for processing and logged on this server (see /protokoll).
       </p>
     </main>
   );

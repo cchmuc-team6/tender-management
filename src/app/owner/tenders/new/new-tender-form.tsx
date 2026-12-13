@@ -52,14 +52,14 @@ export function NewTenderForm({ clients }: { clients: { org_id: number; name: st
         </label>
         <div className="flex flex-col gap-3 md:col-span-2">
           {error && <Notice kind="error">{error}</Notice>}
-          {busy && <Notice kind="info">Claude is reading the description and drafting the tender. This takes up to a minute.</Notice>}
+          {busy && <Notice kind="info">TeiPo is reading the description and drafting the tender. This takes up to a minute.</Notice>}
           <div>
             <button type="submit" disabled={busy} className={b.className} style={b.style}>
-              {busy ? "Claude is drafting…" : "Draft tender with Claude"}
+              {busy ? "TeiPo is drafting…" : "Draft tender with TeiPo"}
             </button>
           </div>
           <p className="text-xs text-[#566074]">
-            Sent to Claude (Anthropic API): title, description and attached files. Stored in the app: the description and the drafted tender; attached files are not stored.
+            Sent to TeiPo: title, description and attached files. Stored in the app: the description and the drafted tender; attached files are not stored.
           </p>
         </div>
       </form>

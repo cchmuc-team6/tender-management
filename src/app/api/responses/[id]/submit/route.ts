@@ -41,7 +41,7 @@ export async function POST(_request: Request, ctx: RouteContext<"/api/responses/
   const check = await assessResponse(responseId);
   if (!check.ok) {
     const { error } = (await check.response.json()) as { error: string };
-    return Response.json({ submitted: true, warning: `Submitted. The automatic check by Claude failed: ${error}` });
+    return Response.json({ submitted: true, warning: `Submitted. The automatic check by TeiPo failed: ${error}` });
   }
   return Response.json({ submitted: true });
 }
