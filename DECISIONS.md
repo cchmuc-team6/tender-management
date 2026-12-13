@@ -185,6 +185,14 @@ Numbering note: D3, D4 and T2 to T4 are already used on other team branches
   prototype (P7): it read the prototype's sample data and its evaluation route, which no longer exist.
   The pitch script stays in `docs/pitch.md`.
 
+### D16: Abbreviation TeiPo
+
+- **Decision:** **TeiPo** is the short form of **Tender in the Pocket**. Written as "Tender in the
+  Pocket (TeiPo)" at first mention in a document, "TeiPo" after that.
+- **Decided by:** Team.
+- **Consequence:** The README title and problem statement introduce it. The app UI keeps the full
+  name; the deprecated `docs/pitch.md` is not changed.
+
 ## Technical
 
 ### T1: Stack
