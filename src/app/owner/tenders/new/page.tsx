@@ -16,7 +16,7 @@ export default async function NewTender() {
       <Breadcrumb href="/owner" label="Tenders" current="New tender" />
       <PageTitle
         title="New tender"
-        intro="Paste the project description or attach it (PDF, text). Claude fills the form, proposes stages, evaluation criteria and questions to vendors. You check and change everything afterwards."
+        intro="Paste the project description or attach it (PDF, text). TeiPo fills the form, proposes stages, evaluation criteria and questions to vendors. You check and change everything afterwards."
       />
       <NewTenderForm clients={clients} />
     </>

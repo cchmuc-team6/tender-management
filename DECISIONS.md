@@ -193,6 +193,18 @@ Numbering note: D3, D4 and T2 to T4 are already used on other team branches
 - **Consequence:** The README title and problem statement introduce it. The app UI keeps the full
   name; the deprecated `docs/pitch.md` is not changed.
 
+### D17: The assistant is called TeiPo in the app
+
+- **Decision:** Every visible "Claude" in the app is replaced by "TeiPo": buttons, headings, status
+  texts, error messages and the privacy notices. The privacy notices now say data is sent "to TeiPo"
+  and no longer name Claude or Anthropic.
+- **Decided by:** Team (Claude advised keeping the provider in the privacy notices).
+- **Consequence:** In the app, users no longer see that their data goes to the Anthropic API. This
+  conflicts with the product rule "show where data is processed and stored" in `CLAUDE.md`; the
+  README sections "How Claude is used" and "Data and privacy" still name Claude and Anthropic, and the
+  demo has to say that TeiPo runs on Claude. Code identifiers (`claude.ts`, `parseClaude`,
+  `ClaudeButton`), `ANTHROPIC_API_KEY`, dev scripts and earlier decisions keep the name Claude.
+
 ## Technical
 
 ### T1: Stack

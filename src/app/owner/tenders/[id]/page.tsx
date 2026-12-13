@@ -22,7 +22,7 @@ const STATUS_PILL: Record<string, { kind: PillKind; label: string }> = {
   DECLINED: { kind: "bad", label: "Declined" },
   DRAFT: { kind: "idle", label: "Draft" },
   SUBMITTED: { kind: "active", label: "Submitted" },
-  EVALUATED: { kind: "done", label: "Checked by Claude" },
+  EVALUATED: { kind: "done", label: "Checked by TeiPo" },
 };
 
 /** Form of one tender (record view): stage tabs, fields of the stage, questions, vendors and documents. */
@@ -59,7 +59,7 @@ export default async function TenderForm({ params, searchParams }: PageProps<"/o
         </div>
         <Muted>
           Client {rfx.client_name} · Tender owner {rfx.owner_name} · Vendors: {parts.map((p) => p.vendor_name).join(", ") || "none yet"}
-          {rfx.ai_filled_at ? ` · Drafted by Claude on ${formatDate(String(rfx.ai_filled_at))}` : ""}
+          {rfx.ai_filled_at ? ` · Drafted by TeiPo on ${formatDate(String(rfx.ai_filled_at))}` : ""}
           {!editable && " · Read only"}
         </Muted>
         {rfx.status === "AWARDED" && (
@@ -173,7 +173,7 @@ export default async function TenderForm({ params, searchParams }: PageProps<"/o
         <Card label="Questions to vendors">
           <div className="flex flex-wrap items-center gap-3">
             <H2>Questions to vendors in {stageName(selected)}</H2>
-            <Muted>Claude checks every answer against its acceptance criterion after submission.</Muted>
+            <Muted>TeiPo checks every answer against its acceptance criterion after submission.</Muted>
           </div>
           {crit.length > 0 && (
             <p className="mt-2 text-[#566074]">
@@ -189,7 +189,7 @@ export default async function TenderForm({ params, searchParams }: PageProps<"/o
                   </strong>
                   <Pill kind="idle">{q.answer_type}</Pill>
                   <Pill kind={q.priority === "MUST" ? "active" : "idle"}>{q.priority}</Pill>
-                  {q.source === "AI" && <Pill kind="warn">drafted by Claude</Pill>}
+                  {q.source === "AI" && <Pill kind="warn">drafted by TeiPo</Pill>}
                   {editable && (
                     <form action={deleteQuestion.bind(null, rfx.rfx_id, q.question_id)}>
                       <button type="submit" className="text-xs font-semibold text-[#8F1D1D] underline">
@@ -290,7 +290,7 @@ export default async function TenderForm({ params, searchParams }: PageProps<"/o
                     {resp ? (
                       <>
                         <Pill kind={STATUS_PILL[resp.status].kind}>{STATUS_PILL[resp.status].label}</Pill>
-                        {resp.ai_total_score != null && <div className="mt-1 text-xs">Claude score {resp.ai_total_score} / 10</div>}
+                        {resp.ai_total_score != null && <div className="mt-1 text-xs">TeiPo score {resp.ai_total_score} / 10</div>}
                       </>
                     ) : (
                       <Pill kind="idle">No response</Pill>
