@@ -205,6 +205,17 @@ Numbering note: D3, D4 and T2 to T4 are already used on other team branches
   demo has to say that TeiPo runs on Claude. Code identifiers (`claude.ts`, `parseClaude`,
   `ClaudeButton`), `ANTHROPIC_API_KEY`, dev scripts and earlier decisions keep the name Claude.
 
+### D18: Pitch deck for audiences outside the jury
+
+- **Decision:** An 8-slide deck `docs/teipo-pitch-deck.pdf` presents TeiPo to people outside the
+  jury: problem, how TeiPo works, screenshots of the chat, the solar park tender and the evaluation,
+  data and privacy, team and next steps. In the deck TeiPo is the AI; it does not name Claude
+  (except the event name "Claude Impact Lab Munich").
+- **Decided by:** Team; text drafted by Claude.
+- **Consequence:** Not used in the jury demo (organizer rule "no slides"). The "Next" list on the
+  last slide is a proposal for the team to confirm. Screenshots show the demo data without a TeiPo
+  check, because no API key was available when they were taken.
+
 ## Technical
 
 ### T1: Stack
